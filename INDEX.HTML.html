@@ -1,0 +1,2329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Razin's own projects publishing site</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --primary: #064e3b;
+      --primary-light: #047857;
+      --gold: #d4af37;
+      --gold-bright: #f59e0b;
+      --cream: #fffdf5;
+      --maroon: #7f1d1d;
+    }
+
+    /* Theme overrides */
+    body.theme-emerald { --primary: #064e3b; --primary-light: #047857; --gold: #d4af37; --bg-page: #f4f7f4; }
+    body.theme-indigo  { --primary: #1e1b4b; --primary-light: #3730a3; --gold: #e0b84c; --bg-page: #f3f4fb; }
+    body.theme-maroon  { --primary: #5c1118; --primary-light: #881337; --gold: #f59e0b; --bg-page: #fdf6f6; }
+    body.theme-slate   { --primary: #0f172a; --primary-light: #334155; --gold: #d4af37; --bg-page: #f1f5f9; }
+    body.theme-ivory   { --primary: #78350f; --primary-light: #b45309; --gold: #d97706; --bg-page: #fffdf5; }
+
+    /* Custom imported theme support */
+    body.custom-theme-active {
+      background: var(--bg-page) !important;
+      color: var(--text-main, #1f2937);
+      font-family: var(--font-family, 'Inter', sans-serif);
+    }
+    body.custom-theme-active .kasavu-frame {
+      background-color: var(--surface, #ffffff) !important;
+      border-color: var(--accent, #d4af37) !important;
+    }
+    body.custom-theme-active .btn-green {
+      background: linear-gradient(135deg, var(--primary, #047857), var(--secondary, #065f46)) !important;
+      border-color: var(--accent, #d4af37) !important;
+    }
+    .font-serif-kerala { font-family: 'Playfair Display', serif; }
+
+    /* Classic Kerala Kasavu border */
+    .kasavu-border-top {
+      background: repeating-linear-gradient(
+        90deg,
+        #d4af37 0px,
+        #d4af37 18px,
+        #fffdf5 18px,
+        #fffdf5 24px,
+        #064e3b 24px,
+        #064e3b 28px,
+        #fffdf5 28px,
+        #fffdf5 34px
+      );
+      height: 8px;
+      width: 100%;
+    }
+    .kasavu-frame {
+      border: 2px solid #d4af37;
+      box-shadow: 0 0 0 3px rgba(6, 78, 59, 0.15), 0 12px 35px rgba(6, 78, 59, 0.12);
+    }
+
+    /* Kerala subtle pattern background */
+    .bg-kerala-pattern {
+      background-color: #fffdf5;
+      background-image:
+        radial-gradient(circle at 25px 25px, rgba(212, 175, 55, 0.12) 2px, transparent 0),
+        radial-gradient(circle at 75px 75px, rgba(6, 78, 59, 0.08) 2px, transparent 0);
+      background-size: 100px 100px;
+    }
+    .bg-minimal { background: #f8fafc; }
+    .bg-animated-glass {
+      background: linear-gradient(-45deg, #ecfdf5, #fef3c7, #d1fae5, #fffbeb);
+      background-size: 400% 400%;
+      animation: gradientShift 14s ease infinite;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Smooth page transitions */
+    .page-section {
+      display: none;
+      min-height: 100vh;
+      animation: pageFadeIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .page-section.active { display: flex; flex-direction: column; }
+    @keyframes pageFadeIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.99); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Circle Logo Pulse & Spin */
+    @keyframes slowSpin {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+    @keyframes glowPulse {
+      0%, 100% { box-shadow: 0 0 28px rgba(212, 175, 55, 0.45), 0 0 60px rgba(4, 120, 87, 0.35); }
+      50%      { box-shadow: 0 0 48px rgba(245, 158, 11, 0.75), 0 0 85px rgba(6, 78, 59, 0.55); }
+    }
+    .logo-ring-spin { animation: slowSpin 26s linear infinite; }
+    .logo-glow { animation: glowPulse 3.2s ease-in-out infinite; }
+
+    /* Green pre-verification button theme */
+    .btn-green {
+      background: linear-gradient(135deg, #047857 0%, #065f46 100%);
+      color: #fff;
+      border: 1px solid #d4af37;
+      box-shadow: 0 6px 20px rgba(4, 120, 87, 0.35);
+      transition: all 0.25s ease;
+    }
+    .btn-green:hover {
+      background: linear-gradient(135deg, #059669 0%, #047857 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(4, 120, 87, 0.45);
+    }
+    .btn-green:active { transform: translateY(0); }
+
+    /* Liquid Glass Notification Blob Animation */
+    .liquid-stage {
+      position: relative;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.55);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.75);
+    }
+    .liquid-blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(42px);
+      opacity: 0.55;
+      pointer-events: none;
+      animation: blobFloat 10s ease-in-out infinite alternate;
+    }
+    @keyframes blobFloat {
+      0%   { transform: translate(0, 0) scale(1); }
+      50%  { transform: translate(35px, -25px) scale(1.15); }
+      100% { transform: translate(-25px, 30px) scale(0.95); }
+    }
+
+    /* Confetti & Festival Particles */
+    #festival-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 60;
+      overflow: hidden;
+    }
+    .particle {
+      position: absolute;
+      top: -40px;
+      animation: particleFall linear infinite;
+      will-change: transform;
+      user-select: none;
+    }
+    @keyframes particleFall {
+      0%   { transform: translateY(-40px) rotate(0deg) translateX(0); opacity: 0.95; }
+      50%  { transform: translateY(50vh) rotate(180deg) translateX(22px); opacity: 0.9; }
+      100% { transform: translateY(110vh) rotate(360deg) translateX(-18px); opacity: 0.15; }
+    }
+    .confetti-piece {
+      position: absolute;
+      width: 10px;
+      height: 16px;
+      top: -20px;
+      animation: confettiDrop 3.5s linear infinite;
+    }
+    @keyframes confettiDrop {
+      0%   { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(105vh) rotate(720deg); opacity: 0; }
+    }
+
+    /* Floating lotus / mandala accents on Page 1 */
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0px); }
+      50%      { transform: translateY(-10px); }
+    }
+    .float-soft { animation: floatSoft 4.5s ease-in-out infinite; }
+    .float-soft-delayed { animation: floatSoft 5.5s ease-in-out 1.2s infinite; }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #ecfdf5; }
+    ::-webkit-scrollbar-thumb { background: #047857; border-radius: 999px; border: 2px solid #ecfdf5; }
+    ::-webkit-scrollbar-thumb:hover { background: #064e3b; }
+  </style>
+</head>
+<body class="theme-emerald bg-kerala-pattern min-h-screen">
+
+  <!-- Global Festival Particle Overlay -->
+  <div id="festival-overlay" aria-hidden="true"></div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed top-4 right-4 z-[90] flex flex-col gap-2 max-w-sm w-full px-3 sm:px-0 pointer-events-none"></div>
+
+  <!-- =========================================================
+       PAGE 1: LOGO INTRODUCING PAGE
+  ========================================================== -->
+  <section id="page-1" class="page-section active relative justify-between overflow-hidden"
+    style="background: radial-gradient(circle at 50% 35%, #065f46 0%, #064e3b 48%, #022c22 100%); color: #fffdf5;">
+    <div class="kasavu-border-top"></div>
+
+    <!-- Decorative Corner Kerala SVG Motifs -->
+    <svg class="absolute top-12 right-6 w-28 h-28 opacity-20 float-soft pointer-events-none" viewBox="0 0 100 100" fill="none">
+      <circle cx="50" cy="50" r="44" stroke="#d4af37" stroke-width="2" stroke-dasharray="4 4"/>
+      <circle cx="50" cy="50" r="30" stroke="#f59e0b" stroke-width="1.5"/>
+      <path d="M50 10 L60 40 L90 50 L60 60 L50 90 L40 60 L10 50 L40 40 Z" stroke="#d4af37" stroke-width="1.5" fill="rgba(212,175,55,0.12)"/>
+    </svg>
+    <svg class="absolute bottom-14 left-6 w-32 h-32 opacity-20 float-soft-delayed pointer-events-none" viewBox="0 0 100 100" fill="none">
+      <circle cx="50" cy="50" r="46" stroke="#d4af37" stroke-width="1.5"/>
+      <path d="M50 14 Q65 35 50 50 Q35 35 50 14 Z M86 50 Q65 65 50 50 Q65 35 86 50 Z M50 86 Q35 65 50 50 Q65 65 50 86 Z M14 50 Q35 35 50 50 Q35 65 14 50 Z" fill="rgba(245,158,11,0.18)" stroke="#f59e0b" stroke-width="1.2"/>
+    </svg>
+
+    <!-- Left Corner Text -->
+    <div class="relative z-10 px-5 sm:px-8 pt-6 flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+      <div class="max-w-xs bg-emerald-950/70 backdrop-blur-md border border-amber-400/50 rounded-2xl p-3.5 shadow-lg">
+        <p class="text-xs sm:text-sm font-medium text-amber-200 leading-relaxed" data-i18n="p1LeftNote">
+          The admin can only publish the project and control this app, take control of this app
+        </p>
+      </div>
+      <div class="hidden sm:flex items-center gap-2 text-amber-300/90 text-xs font-semibold tracking-widest uppercase">
+        <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
+        Classic Kerala Edition
+      </div>
+    </div>
+
+    <!-- Center Logo Area -->
+    <div class="relative z-10 flex-1 flex flex-col items-center justify-center px-4 py-8 text-center">
+      <p class="text-amber-300 text-xs sm:text-sm md:text-base font-semibold tracking-[0.18em] uppercase mb-6 drop-shadow" data-i18n="p1UpperText">
+        Razin's own project publishing site
+      </p>
+
+      <!-- Interactive Circle Logo -->
+      <button id="enter-from-logo" type="button" aria-label="Click logo to enter Sign-in"
+        class="group relative w-52 h-52 sm:w-64 sm:h-64 rounded-full flex items-center justify-center cursor-pointer transition-transform duration-500 hover:scale-105 focus:outline-none">
+        <!-- Rotating Outer Kasavu Ring -->
+        <svg class="absolute inset-0 w-full h-full logo-ring-spin" viewBox="0 0 220 220">
+          <circle cx="110" cy="110" r="104" fill="none" stroke="url(#goldGrad)" stroke-width="3" stroke-dasharray="10 6"/>
+          <circle cx="110" cy="110" r="95" fill="none" stroke="#f59e0b" stroke-width="1.2" opacity="0.6"/>
+          <defs>
+            <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fde68a"/>
+              <stop offset="50%" stop-color="#d4af37"/>
+              <stop offset="100%" stop-color="#b45309"/>
+            </linearGradient>
+          </defs>
+        </svg>
+
+        <!-- Glowing Inner Medallion -->
+        <div class="relative w-40 h-40 sm:w-48 sm:h-48 rounded-full bg-gradient-to-br from-emerald-800 via-emerald-950 to-amber-950 border-2 border-amber-400 logo-glow flex flex-col items-center justify-center p-4 transition-all duration-300 group-hover:border-amber-200">
+          <span class="font-serif-kerala text-6xl sm:text-7xl font-bold text-transparent bg-clip-text bg-gradient-to-b from-amber-100 via-amber-300 to-amber-600 drop-shadow-lg leading-none">R</span>
+          <span class="mt-1 text-[10px] sm:text-xs font-semibold tracking-[0.25em] text-amber-200/90 uppercase">Kerala • Dev</span>
+        </div>
+      </button>
+
+      <h1 class="mt-8 font-serif-kerala text-2xl sm:text-4xl md:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-amber-100 via-amber-300 to-amber-100 drop-shadow-md max-w-2xl" data-i18n="siteTitle">
+        Razin's own projects publishing site
+      </h1>
+
+      <p class="mt-3 text-emerald-100/85 text-sm sm:text-base max-w-md" data-i18n="p1TapHint">
+        Tap the golden circle logo above to begin
+      </p>
+    </div>
+
+    <div class="kasavu-border-top"></div>
+  </section>
+
+  <!-- =========================================================
+       PAGE 2: SIGN-IN PAGE
+  ========================================================== -->
+  <section id="page-2" class="page-section relative justify-between bg-kerala-pattern">
+    <div class="kasavu-border-top"></div>
+
+    <div class="flex-1 flex items-center justify-center p-4 sm:p-6">
+      <div class="w-full max-w-md bg-white/95 backdrop-blur rounded-3xl kasavu-frame p-6 sm:p-8 relative overflow-hidden">
+        <div class="text-center mb-6">
+          <div class="mx-auto w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-800 to-emerald-600 border-2 border-amber-400 flex items-center justify-center text-amber-200 font-serif-kerala text-2xl font-bold shadow-md mb-3">R</div>
+          <h2 class="text-2xl font-serif-kerala font-bold text-emerald-950" data-i18n="signInTitle">Sign In</h2>
+          <p class="text-xs sm:text-sm text-gray-500 mt-1" data-i18n="signInSubtitle">Access Razin's project publishing portal</p>
+        </div>
+
+        <form id="signin-form" class="space-y-4" novalidate>
+          <!-- Email Option -->
+          <div>
+            <label class="block text-xs font-semibold text-emerald-900 uppercase tracking-wider mb-1.5" data-i18n="emailLabel">Email Address</label>
+            <div class="relative">
+              <i data-lucide="mail" class="w-4 h-4 text-emerald-600 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+              <input id="signin-email" type="email" placeholder="you@example.com"
+                class="w-full pl-10 pr-4 py-3 rounded-xl border-2 border-emerald-100 bg-emerald-50/40 text-sm focus:outline-none focus:border-emerald-600 focus:bg-white transition-all" />
+            </div>
+          </div>
+
+          <!-- Password Option (Unique design) -->
+          <div>
+            <label class="block text-xs font-semibold text-emerald-900 uppercase tracking-wider mb-1.5" data-i18n="passwordLabel">Password</label>
+            <div class="relative group">
+              <i data-lucide="shield-check" class="w-4 h-4 text-amber-600 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+              <input id="signin-password" type="password" placeholder="••••••••"
+                class="w-full pl-10 pr-11 py-3 rounded-xl border-2 border-amber-200 bg-gradient-to-r from-amber-50/50 to-emerald-50/50 text-sm font-mono tracking-wider focus:outline-none focus:border-amber-500 focus:shadow-[0_0_0_4px_rgba(245,158,11,0.15)] transition-all" />
+              <button type="button" id="toggle-pw-vis" aria-label="Show or hide password"
+                class="absolute right-3 top-1/2 -translate-y-1/2 text-emerald-700 hover:text-emerald-950 p-1">
+                <i data-lucide="eye" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Divider -->
+          <div class="flex items-center gap-3 py-1">
+            <div class="h-px bg-gray-200 flex-1"></div>
+            <span class="text-xs text-gray-400 font-medium">OR</span>
+            <div class="h-px bg-gray-200 flex-1"></div>
+          </div>
+
+          <!-- Continue with Google -->
+          <button type="button" id="btn-google-signin"
+            class="w-full py-3 px-4 rounded-xl border-2 border-gray-200 bg-white hover:bg-gray-50 flex items-center justify-center gap-3 text-sm font-semibold text-gray-700 transition-all shadow-sm">
+            <svg class="w-5 h-5" viewBox="0 0 24 24">
+              <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
+              <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"/>
+              <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"/>
+              <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"/>
+            </svg>
+            <span data-i18n="googleBtn">Continue with Google</span>
+          </button>
+
+          <p id="signin-error" class="hidden text-xs font-semibold text-red-600 bg-red-50 border border-red-200 rounded-xl px-3 py-2"></p>
+
+          <!-- Lower right Sign-in button -->
+          <div class="flex justify-end pt-2">
+            <button type="submit" id="btn-signin-submit" class="btn-green px-7 py-3 rounded-xl text-sm font-bold flex items-center gap-2">
+              <span data-i18n="signInBtn">Sign-in</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="kasavu-border-top"></div>
+  </section>
+
+  <!-- =========================================================
+       PAGE 3: LANGUAGE SELECTION (15 Languages)
+  ========================================================== -->
+  <section id="page-3" class="page-section relative justify-between bg-kerala-pattern">
+    <div class="kasavu-border-top"></div>
+
+    <div class="flex-1 flex items-center justify-center p-4 sm:p-6">
+      <div class="w-full max-w-4xl bg-white/95 backdrop-blur rounded-3xl kasavu-frame p-6 sm:p-8">
+        <div class="text-center mb-6">
+          <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-emerald-800 bg-emerald-100 px-3 py-1 rounded-full mb-2">
+            <i data-lucide="languages" class="w-3.5 h-3.5"></i> Step 2 of 4
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-serif-kerala font-bold text-emerald-950" data-i18n="selectLanguageTitle">Select Your Language</h2>
+          <p class="text-xs sm:text-sm text-gray-500 mt-1">All selections can be edited later in Settings.</p>
+        </div>
+
+        <div id="language-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 mb-6"></div>
+
+        <div class="flex items-center justify-between pt-2 border-t border-emerald-100">
+          <button type="button" onclick="showPage(2)" class="text-xs sm:text-sm font-semibold text-emerald-800 hover:underline flex items-center gap-1">
+            <i data-lucide="arrow-left" class="w-4 h-4"></i> Back
+          </button>
+          <button type="button" id="btn-confirm-language" class="btn-green px-8 py-3 rounded-xl text-sm font-bold flex items-center gap-2">
+            <span data-i18n="confirmBtn">Confirm</span>
+            <i data-lucide="check-circle" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="kasavu-border-top"></div>
+  </section>
+
+  <!-- =========================================================
+       PAGE 4: REGION SELECTION (15 Regions)
+  ========================================================== -->
+  <section id="page-4" class="page-section relative justify-between bg-kerala-pattern">
+    <div class="kasavu-border-top"></div>
+
+    <div class="flex-1 flex items-center justify-center p-4 sm:p-6">
+      <div class="w-full max-w-4xl bg-white/95 backdrop-blur rounded-3xl kasavu-frame p-6 sm:p-8">
+        <div class="text-center mb-6">
+          <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-emerald-800 bg-emerald-100 px-3 py-1 rounded-full mb-2">
+            <i data-lucide="globe-2" class="w-3.5 h-3.5"></i> Step 3 of 4
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-serif-kerala font-bold text-emerald-950" data-i18n="selectRegionTitle">select your Region</h2>
+          <p class="text-xs sm:text-sm text-gray-500 mt-1">All selections can be edited later in Settings.</p>
+        </div>
+
+        <div id="region-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 mb-6"></div>
+
+        <div class="flex items-center justify-between pt-2 border-t border-emerald-100">
+          <button type="button" onclick="showPage(3)" class="text-xs sm:text-sm font-semibold text-emerald-800 hover:underline flex items-center gap-1">
+            <i data-lucide="arrow-left" class="w-4 h-4"></i> Back
+          </button>
+          <button type="button" id="btn-confirm-region" class="btn-green px-8 py-3 rounded-xl text-sm font-bold flex items-center gap-2">
+            <span data-i18n="confirmBtn">Confirm</span>
+            <i data-lucide="check-circle" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="kasavu-border-top"></div>
+  </section>
+
+  <!-- =========================================================
+       PAGE 5: WELCOME / CONGRATULATIONS PAGE
+  ========================================================== -->
+  <section id="page-5" class="page-section relative justify-between overflow-hidden"
+    style="background: linear-gradient(135deg, #064e3b 0%, #047857 50%, #065f46 100%); color: #fffdf5;">
+    <div id="confetti-box" class="absolute inset-0 pointer-events-none overflow-hidden"></div>
+    <div class="kasavu-border-top relative z-10"></div>
+
+    <div class="flex-1 flex items-center justify-center p-4 sm:p-6 relative z-10">
+      <div class="w-full max-w-lg bg-white/10 backdrop-blur-lg border-2 border-amber-400/70 rounded-3xl p-8 sm:p-10 text-center shadow-2xl">
+        <div class="text-5xl sm:text-6xl mb-4 animate-bounce">🎉✨🎊</div>
+        <h2 class="font-serif-kerala text-3xl sm:text-4xl font-bold text-amber-200 mb-3" data-i18n="congratsText">
+          congratulations
+        </h2>
+        <p class="text-base sm:text-lg text-emerald-50 font-medium mb-6" data-i18n="authCompletedText">
+          your authentication is completed
+        </p>
+        <div class="bg-emerald-950/50 rounded-2xl p-4 mb-7 text-xs sm:text-sm text-amber-100/90 border border-amber-300/30">
+          <p id="welcome-user-summary"></p>
+        </div>
+        <button type="button" id="btn-welcome-ok" class="btn-green px-10 py-3.5 rounded-2xl text-base font-bold shadow-xl inline-flex items-center gap-2">
+          <span>OK</span>
+          <i data-lucide="sparkles" class="w-5 h-5 text-amber-300"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="kasavu-border-top relative z-10"></div>
+  </section>
+
+  <!-- =========================================================
+       PAGE 6: HOME PAGE
+  ========================================================== -->
+  <section id="page-6" class="page-section relative justify-between bg-kerala-pattern">
+    <div class="kasavu-border-top"></div>
+
+    <div class="flex-1 flex flex-col items-center justify-center p-6 text-center relative overflow-hidden">
+      <div class="max-w-2xl mx-auto">
+        <div class="mx-auto w-24 h-24 rounded-full bg-gradient-to-br from-emerald-800 to-emerald-600 border-4 border-amber-400 flex items-center justify-center text-amber-200 font-serif-kerala text-5xl font-bold shadow-xl mb-6 float-soft">
+          R
+        </div>
+        <p class="text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-amber-700 mb-2">Muhammed Razin PK</p>
+        <h2 class="font-serif-kerala text-3xl sm:text-5xl font-bold text-emerald-950 mb-4 leading-tight" data-i18n="siteTitle">
+          Razin's own projects publishing site
+        </h2>
+        <p class="text-sm sm:text-base text-gray-600 max-w-lg mx-auto mb-8 leading-relaxed" data-i18n="heroSubtitle">
+          Discover, live demo, test, and download innovative software projects built with passion from Kerala.
+        </p>
+
+        <button type="button" id="btn-view-projects" class="btn-green px-8 sm:px-10 py-4 rounded-2xl text-base sm:text-lg font-bold shadow-xl inline-flex items-center gap-3">
+          <span data-i18n="viewProjectsBtn">view Razin's projects</span>
+          <i data-lucide="rocket" class="w-5 h-5 text-amber-300"></i>
+        </button>
+      </div>
+
+      <p class="mt-14 font-serif-kerala text-xl sm:text-2xl font-semibold text-emerald-900 tracking-wide" data-i18n="hiWelcome">
+        Hi welcome
+      </p>
+    </div>
+
+    <div class="kasavu-border-top"></div>
+  </section>
+
+  <!-- =========================================================
+       MAIN PAGE & NAVIGATION HUB
+  ========================================================== -->
+  <section id="page-main" class="page-section min-h-screen">
+    <div class="kasavu-border-top sticky top-0 z-40"></div>
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-2 z-30 bg-white/90 backdrop-blur-md border-b border-amber-300/60 shadow-sm">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+        <!-- Brand -->
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-800 to-emerald-600 border-2 border-amber-400 flex items-center justify-center text-amber-200 font-serif-kerala font-bold text-xl">
+            R
+          </div>
+          <div>
+            <h1 class="text-sm sm:text-base font-bold text-emerald-950 leading-tight" data-i18n="siteTitleShort">Razin's Projects</h1>
+            <div class="flex items-center gap-2 text-[11px] text-gray-500">
+              <span id="role-badge" class="px-2 py-0.5 rounded-full font-semibold bg-emerald-100 text-emerald-800">Guest</span>
+              <span id="festival-badge" class="hidden sm:inline-block px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 font-medium"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tabs -->
+        <nav class="flex items-center gap-1 sm:gap-2 overflow-x-auto max-w-full pb-1 sm:pb-0">
+          <button data-tab="projects" class="nav-tab px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-1.5 whitespace-nowrap transition-all bg-emerald-800 text-white shadow">
+            <i data-lucide="folder-kanban" class="w-4 h-4"></i>
+            <span data-i18n="tabProjects">Projects</span>
+          </button>
+          <button data-tab="community" class="nav-tab px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-1.5 whitespace-nowrap transition-all text-emerald-900 hover:bg-emerald-50">
+            <i data-lucide="message-square-heart" class="w-4 h-4"></i>
+            <span data-i18n="tabCommunity">Community</span>
+          </button>
+          <button data-tab="notifications" class="nav-tab relative px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-1.5 whitespace-nowrap transition-all text-emerald-900 hover:bg-emerald-50">
+            <i data-lucide="bell" class="w-4 h-4"></i>
+            <span data-i18n="tabNotifications">Notifications</span>
+            <span id="notif-dot" class="hidden w-2 h-2 rounded-full bg-amber-500 absolute top-1.5 right-1.5 animate-ping"></span>
+          </button>
+          <button data-tab="admin" class="nav-tab px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-1.5 whitespace-nowrap transition-all text-emerald-900 hover:bg-emerald-50">
+            <i data-lucide="lock" class="w-4 h-4"></i>
+            <span data-i18n="tabAdmin">Admin Studio</span>
+          </button>
+          <button data-tab="settings" class="nav-tab px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-1.5 whitespace-nowrap transition-all text-emerald-900 hover:bg-emerald-50">
+            <i data-lucide="settings" class="w-4 h-4"></i>
+            <span data-i18n="tabSettings">Settings</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 flex-1">
+
+      <!-- ================= TAB 1: PROJECTS ================= -->
+      <div id="tab-projects" class="tab-panel space-y-6">
+        <!-- Developer Profile & GitHub Card -->
+        <div class="bg-white/95 backdrop-blur rounded-3xl kasavu-frame p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div class="flex items-start gap-4 sm:gap-5">
+            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-br from-emerald-900 via-emerald-700 to-amber-600 border-2 border-amber-400 flex items-center justify-center text-amber-100 font-serif-kerala text-3xl sm:text-4xl font-bold shrink-0 shadow-lg">
+              R
+            </div>
+            <div>
+              <h2 class="font-serif-kerala text-2xl sm:text-3xl font-bold text-emerald-950">Muhammed Razin PK</h2>
+              <p class="text-xs sm:text-sm font-semibold text-amber-700 uppercase tracking-wider mt-0.5">Developer &amp; Community Lead</p>
+              <p class="text-sm text-gray-600 mt-2 max-w-2xl leading-relaxed" data-i18n="devBio">
+                Passionate developer crafting interactive web applications, practical tools, and creative software experiences. This portal is my dedicated space to introduce projects to my audience for live testing, demos, feedback, and direct downloads.
+              </p>
+            </div>
+          </div>
+
+          <!-- GitHub Link Slot -->
+          <div class="w-full md:w-auto shrink-0 bg-emerald-50 border border-emerald-200 rounded-2xl p-4 flex flex-col gap-2">
+            <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-900">
+              <i data-lucide="github" class="w-4 h-4"></i> GitHub Profile
+            </div>
+            <a id="github-display-link" href="https://github.com" target="_blank" rel="noopener noreferrer"
+              class="text-sm font-semibold text-emerald-700 hover:text-emerald-950 underline truncate max-w-[220px]">
+              https://github.com
+            </a>
+            <div id="admin-github-editor" class="hidden flex gap-2 mt-1">
+              <input id="admin-github-input" type="url" placeholder="https://github.com/username"
+                class="text-xs px-2.5 py-1.5 rounded-lg border border-emerald-300 bg-white w-44 focus:outline-none focus:border-emerald-600" />
+              <button type="button" id="btn-save-github" class="px-3 py-1.5 rounded-lg bg-emerald-800 text-white text-xs font-semibold hover:bg-emerald-700">Save</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Frozen Overlay Placeholder -->
+        <div id="projects-frozen-banner" class="hidden rounded-3xl bg-amber-50 border-2 border-amber-400 p-8 text-center shadow-md">
+          <i data-lucide="snowflake" class="w-10 h-10 text-amber-600 mx-auto mb-2"></i>
+          <h3 class="text-lg font-bold text-amber-900" data-i18n="tabFrozenTitle">Tab frozen by Admin for updates</h3>
+          <p class="text-sm text-amber-700 mt-1" data-i18n="tabFrozenDesc">Please check back shortly while the Admin prepares new updates.</p>
+        </div>
+
+        <!-- Projects Grid -->
+        <div id="projects-container">
+          <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+          <!-- Empty State -->
+          <div id="projects-empty" class="bg-white/90 rounded-3xl border-2 border-dashed border-amber-300 p-12 text-center">
+            <div class="w-16 h-16 mx-auto rounded-2xl bg-amber-50 flex items-center justify-center text-amber-600 mb-3">
+              <i data-lucide="package-open" class="w-8 h-8"></i>
+            </div>
+            <h3 class="text-lg font-bold text-emerald-950" data-i18n="emptyProjectsTitle">No projects published yet</h3>
+            <p class="text-sm text-gray-500 mt-1 max-w-md mx-auto" data-i18n="emptyProjectsDesc">
+              The project showcase is currently empty. Check back soon once Muhammed Razin PK publishes new releases!
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= TAB 2: COMMUNITY ================= -->
+      <div id="tab-community" class="tab-panel hidden space-y-6">
+        <div id="community-frozen-banner" class="hidden rounded-3xl bg-amber-50 border-2 border-amber-400 p-8 text-center shadow-md">
+          <i data-lucide="snowflake" class="w-10 h-10 text-amber-600 mx-auto mb-2"></i>
+          <h3 class="text-lg font-bold text-amber-900" data-i18n="tabFrozenTitle">Tab frozen by Admin for updates</h3>
+        </div>
+
+        <div id="community-container" class="bg-white/95 rounded-3xl kasavu-frame p-6 sm:p-8">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+            <div>
+              <h2 class="font-serif-kerala text-2xl font-bold text-emerald-950" data-i18n="communityTitle">Community &amp; Reviews</h2>
+              <p class="text-xs sm:text-sm text-gray-500">Share your feedback or read official alerts from the Admin.</p>
+            </div>
+            <div class="flex bg-emerald-50 p-1 rounded-xl border border-emerald-200">
+              <button type="button" id="comm-sub-review" class="px-4 py-1.5 rounded-lg text-xs font-bold bg-emerald-800 text-white">Review the App</button>
+              <button type="button" id="comm-sub-alert" class="px-4 py-1.5 rounded-lg text-xs font-bold text-emerald-900">Community Alerts</button>
+            </div>
+          </div>
+
+          <!-- Review Panel -->
+          <div id="comm-panel-review" class="space-y-5">
+            <form id="review-form" class="bg-emerald-50/60 border border-emerald-200 rounded-2xl p-4 space-y-3">
+              <textarea id="review-input" rows="2" placeholder="Write your review of Razin's project site..."
+                class="w-full rounded-xl border border-emerald-200 bg-white px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-600"></textarea>
+              <div class="flex justify-end">
+                <button type="submit" class="btn-green px-5 py-2 rounded-xl text-xs font-bold">Post Review</button>
+              </div>
+            </form>
+            <div id="reviews-list" class="space-y-3"></div>
+          </div>
+
+          <!-- Alerts Panel -->
+          <div id="comm-panel-alert" class="hidden space-y-5">
+            <form id="alert-form" class="hidden bg-amber-50 border border-amber-300 rounded-2xl p-4 space-y-3">
+              <input id="alert-title" type="text" placeholder="Alert headline..."
+                class="w-full rounded-xl border border-amber-300 bg-white px-4 py-2 text-sm focus:outline-none focus:border-amber-600" />
+              <textarea id="alert-input" rows="2" placeholder="Write an official community alert..."
+                class="w-full rounded-xl border border-amber-300 bg-white px-4 py-2 text-sm focus:outline-none focus:border-amber-600"></textarea>
+              <div class="flex justify-end">
+                <button type="submit" class="px-5 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold">Broadcast Alert</button>
+              </div>
+            </form>
+            <p id="guest-alert-note" class="text-xs text-gray-500 bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5">
+              Official community alerts are posted exclusively by the Admin.
+            </p>
+            <div id="alerts-list" class="space-y-3"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= TAB 3: NOTIFICATIONS (LIQUID GLASS) ================= -->
+      <div id="tab-notifications" class="tab-panel hidden space-y-6">
+        <div id="notifications-frozen-banner" class="hidden rounded-3xl bg-amber-50 border-2 border-amber-400 p-8 text-center shadow-md">
+          <i data-lucide="snowflake" class="w-10 h-10 text-amber-600 mx-auto mb-2"></i>
+          <h3 class="text-lg font-bold text-amber-900" data-i18n="tabFrozenTitle">Tab frozen by Admin for updates</h3>
+        </div>
+
+        <div id="notifications-container" class="liquid-stage rounded-3xl p-6 sm:p-8 shadow-xl">
+          <!-- Animated Liquid Glass Blobs -->
+          <div class="liquid-blob w-56 h-56 bg-emerald-400 -top-10 -left-10"></div>
+          <div class="liquid-blob w-64 h-64 bg-amber-300 bottom-0 right-0" style="animation-delay: 2s;"></div>
+          <div class="liquid-blob w-44 h-44 bg-teal-300 top-1/2 left-1/2" style="animation-delay: 4s;"></div>
+
+          <div class="relative z-10 space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 class="font-serif-kerala text-2xl font-bold text-emerald-950 flex items-center gap-2">
+                  <i data-lucide="sparkles" class="w-5 h-5 text-amber-600"></i>
+                  <span data-i18n="notifSpaceTitle">Notification Space</span>
+                </h2>
+                <p class="text-xs sm:text-sm text-emerald-900/75">Live liquid glass notifications with vibrant chime sound.</p>
+              </div>
+              <button type="button" id="btn-test-chime" class="px-3.5 py-2 rounded-xl bg-white/70 hover:bg-white border border-emerald-200 text-xs font-semibold text-emerald-900 flex items-center gap-1.5 shadow-sm">
+                <i data-lucide="volume-2" class="w-4 h-4"></i> Test Sound
+              </button>
+            </div>
+
+            <!-- Admin Send Notification Form -->
+            <form id="notif-form" class="hidden bg-white/65 backdrop-blur-md border border-white/80 rounded-2xl p-5 space-y-3 shadow-sm">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-emerald-900">Send Notification (Admin Only)</h3>
+              <input id="notif-title" type="text" placeholder="Notification Title"
+                class="w-full rounded-xl border border-emerald-200 bg-white/90 px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-600" />
+              <textarea id="notif-body" rows="2" placeholder="Write your message..."
+                class="w-full rounded-xl border border-emerald-200 bg-white/90 px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-600"></textarea>
+              <div class="flex justify-between items-center">
+                <button type="button" id="btn-clear-notifs" class="text-xs font-semibold text-red-700 hover:underline">Clear Notification Space</button>
+                <button type="submit" class="btn-green px-5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5">
+                  <i data-lucide="send" class="w-3.5 h-3.5"></i> Send Notification
+                </button>
+              </div>
+            </form>
+
+            <!-- Live Notifications List -->
+            <div id="notifications-list" class="space-y-3"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= TAB 4: ADMIN STUDIO ================= -->
+      <div id="tab-admin" class="tab-panel hidden space-y-6">
+        <!-- Locked State (No hints!) -->
+        <div id="admin-locked-view" class="max-w-md mx-auto bg-white/95 rounded-3xl kasavu-frame p-8 text-center">
+          <div class="w-16 h-16 mx-auto rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-800 mb-4">
+            <i data-lucide="key-round" class="w-8 h-8"></i>
+          </div>
+          <h2 class="font-serif-kerala text-2xl font-bold text-emerald-950 mb-1">Admin Access</h2>
+          <p class="text-xs text-gray-500 mb-5">Enter your redeem code to unlock publishing and control features.</p>
+          <form id="admin-unlock-form" class="space-y-3">
+            <input id="admin-code-input" type="password" placeholder="Enter redeem code"
+              class="w-full px-4 py-3 rounded-xl border-2 border-emerald-200 bg-emerald-50/40 text-center text-sm font-semibold focus:outline-none focus:border-emerald-700" />
+            <button type="submit" class="btn-green w-full py-3 rounded-xl text-sm font-bold">Unlock Admin Mode</button>
+          </form>
+        </div>
+
+        <!-- Unlocked Admin Publishing Studio -->
+        <div id="admin-studio-view" class="hidden space-y-6">
+          <div class="bg-gradient-to-r from-emerald-900 to-emerald-800 text-white rounded-3xl p-6 border-2 border-amber-400 flex flex-wrap items-center justify-between gap-4 shadow-lg">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-widest text-amber-300">Admin Studio Active</p>
+              <h2 id="studio-heading" class="font-serif-kerala text-2xl font-bold mt-0.5">Publish a New Project</h2>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" id="btn-export-hub" class="px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-emerald-950 text-xs font-bold">Export Hub JSON</button>
+              <label for="import-hub-input" class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-semibold border border-white/30 cursor-pointer">Import Hub JSON</label>
+              <input id="import-hub-input" type="file" accept=".json,application/json" class="hidden" />
+              <button type="button" id="btn-exit-admin" class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-semibold border border-white/30">Switch to Guest View</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- Project Publishing Form -->
+            <form id="publish-project-form" class="lg:col-span-2 bg-white/95 rounded-3xl kasavu-frame p-6 space-y-4">
+              <input type="hidden" id="editing-proj-id" value="" />
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div>
+                  <label class="block text-xs font-bold text-emerald-900 uppercase mb-1">Project Title *</label>
+                  <input id="proj-title" type="text" required placeholder="My Awesome App"
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-emerald-200 text-sm focus:outline-none focus:border-emerald-600" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-emerald-900 uppercase mb-1">Version *</label>
+                  <input id="proj-version" type="text" required placeholder="v1.0.0"
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-emerald-200 text-sm focus:outline-none focus:border-emerald-600" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-emerald-900 uppercase mb-1">Category *</label>
+                  <select id="proj-category" class="w-full px-3.5 py-2.5 rounded-xl border border-emerald-200 text-sm bg-white focus:outline-none focus:border-emerald-600">
+                    <option value="Web App">Web App</option>
+                    <option value="Mobile">Mobile</option>
+                    <option value="Tool">Tool</option>
+                    <option value="Game">Game</option>
+                    <option value="AI">AI</option>
+                    <option value="Open Source">Open Source</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-emerald-900 uppercase mb-1">Description *</label>
+                <textarea id="proj-desc" rows="2" required placeholder="Explain what your project does..."
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-emerald-200 text-sm focus:outline-none focus:border-emerald-600"></textarea>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-emerald-900 uppercase mb-1">Changelog / Release Notes</label>
+                <textarea id="proj-changelog" rows="2" placeholder="What's new in this version?"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-emerald-200 text-sm focus:outline-none focus:border-emerald-600"></textarea>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold text-emerald-900 uppercase mb-1">Live Demo URL</label>
+                  <input id="proj-demo" type="url" placeholder="https://example.com"
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-emerald-200 text-sm focus:outline-none focus:border-emerald-600" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-emerald-900 uppercase mb-1">GitHub Repository URL</label>
+                  <input id="proj-repo" type="url" placeholder="https://github.com/username/repo"
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-emerald-200 text-sm focus:outline-none focus:border-emerald-600" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold text-emerald-900 uppercase mb-1">Cover Image URL or Upload</label>
+                  <input id="proj-image" type="url" placeholder="https://..."
+                    class="w-full px-3.5 py-2 rounded-xl border border-emerald-200 text-xs focus:outline-none focus:border-emerald-600 mb-2" />
+                  <input id="proj-image-file" type="file" accept="image/*" class="text-xs text-gray-600 w-full" />
+                  <img id="proj-image-preview" src="" alt="Preview" class="hidden mt-2 h-24 w-full object-cover rounded-xl border border-emerald-200" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-emerald-900 uppercase mb-1">Additional Details / Tags</label>
+                  <input id="proj-tags" type="text" placeholder="JavaScript, Fast, Responsive"
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-emerald-200 text-sm focus:outline-none focus:border-emerald-600" />
+                </div>
+              </div>
+
+              <!-- File Drop / Upload Area (up to 5MB) -->
+              <div>
+                <label class="block text-xs font-bold text-emerald-900 uppercase mb-1">Project Package / File Upload (up to 5MB)</label>
+                <label id="file-drop-zone" for="proj-file"
+                  class="flex flex-col items-center justify-center border-2 border-dashed border-emerald-300 bg-emerald-50/50 hover:bg-emerald-50 rounded-2xl p-5 cursor-pointer transition-colors text-center">
+                  <i data-lucide="upload-cloud" class="w-8 h-8 text-emerald-700 mb-2"></i>
+                  <span id="file-drop-text" class="text-xs sm:text-sm font-medium text-emerald-900">Click or drop a file here (.zip, .html, .pdf, .apk, etc.)</span>
+                  <input id="proj-file" type="file" class="hidden" />
+                </label>
+              </div>
+
+              <div class="flex gap-2">
+                <button type="submit" id="btn-publish-submit" class="btn-green flex-1 py-3 rounded-xl text-sm font-bold flex items-center justify-center gap-2">
+                  <i data-lucide="rocket" class="w-4 h-4"></i> Publish Project
+                </button>
+                <button type="button" id="btn-cancel-edit" class="hidden px-5 py-3 rounded-xl border border-gray-300 bg-white text-gray-700 text-sm font-bold">Cancel Edit</button>
+              </div>
+            </form>
+
+            <!-- Admin Festival Mode Controls -->
+            <div class="bg-white/95 rounded-3xl kasavu-frame p-6 space-y-4">
+              <h3 class="font-serif-kerala text-xl font-bold text-emerald-950 flex items-center gap-2">
+                <i data-lucide="sparkles" class="w-5 h-5 text-amber-600"></i> Festival Mode
+              </h3>
+              <p class="text-xs text-gray-500">Controlled exclusively by Admin.</p>
+              <div id="festival-buttons" class="flex flex-wrap gap-2"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= TAB 5: SETTINGS ================= -->
+      <div id="tab-settings" class="tab-panel hidden space-y-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Color Theme + Import / Paste from Razin Theme Store -->
+          <div class="bg-white/95 rounded-3xl kasavu-frame p-6 space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="font-serif-kerala text-xl font-bold text-emerald-950 flex items-center gap-2">
+                <i data-lucide="palette" class="w-5 h-5 text-amber-600"></i> Color Theme
+              </h3>
+              <a href="razin-theme-store.html" target="_blank" rel="noopener"
+                class="text-[11px] font-bold text-emerald-700 hover:underline flex items-center gap-1">
+                Open Razin Theme Store <i data-lucide="external-link" class="w-3 h-3"></i>
+              </a>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+              <button data-theme="emerald" class="theme-btn px-3 py-2.5 rounded-xl border-2 border-emerald-700 bg-emerald-900 text-amber-200 text-xs font-bold">Kerala Emerald</button>
+              <button data-theme="indigo"  class="theme-btn px-3 py-2.5 rounded-xl border border-gray-200 bg-indigo-950 text-amber-200 text-xs font-bold">Royal Indigo</button>
+              <button data-theme="maroon"  class="theme-btn px-3 py-2.5 rounded-xl border border-gray-200 bg-rose-950 text-amber-200 text-xs font-bold">Sunset Maroon</button>
+              <button data-theme="slate"   class="theme-btn px-3 py-2.5 rounded-xl border border-gray-200 bg-slate-900 text-amber-200 text-xs font-bold">Midnight Slate</button>
+              <button data-theme="ivory"   class="theme-btn px-3 py-2.5 rounded-xl border border-gray-200 bg-amber-100 text-amber-950 text-xs font-bold">Golden Ivory</button>
+            </div>
+
+            <!-- Import / Paste Theme JSON -->
+            <div class="pt-3 border-t border-emerald-100 space-y-2.5">
+              <p class="text-xs font-bold text-emerald-900 uppercase tracking-wider">Import / Paste Theme JSON</p>
+              <textarea id="theme-json-input" rows="3" placeholder="Paste JSON from Razin Theme Store here..."
+                class="w-full rounded-xl border border-emerald-200 bg-emerald-50/40 px-3 py-2 text-xs font-mono focus:outline-none focus:border-emerald-600"></textarea>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" id="btn-apply-theme-json" class="btn-green px-4 py-2 rounded-xl text-xs font-bold">Apply Theme</button>
+                <label for="theme-json-file" class="px-4 py-2 rounded-xl border border-emerald-300 bg-emerald-50 text-emerald-900 text-xs font-bold cursor-pointer hover:bg-emerald-100">Upload .json</label>
+                <input id="theme-json-file" type="file" accept=".json,application/json" class="hidden" />
+                <button type="button" id="btn-reset-default-theme" class="px-4 py-2 rounded-xl border border-gray-300 bg-white text-gray-700 text-xs font-bold hover:bg-gray-50">Reset Default</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Design / Background -->
+          <div class="bg-white/95 rounded-3xl kasavu-frame p-6 space-y-4">
+            <h3 class="font-serif-kerala text-xl font-bold text-emerald-950 flex items-center gap-2">
+              <i data-lucide="layout-template" class="w-5 h-5 text-amber-600"></i> Design &amp; Background
+            </h3>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <button data-bg="bg-kerala-pattern" class="bg-btn px-3 py-2.5 rounded-xl border-2 border-emerald-700 bg-amber-50 text-emerald-950 text-xs font-bold">Classic Kerala</button>
+              <button data-bg="bg-minimal"        class="bg-btn px-3 py-2.5 rounded-xl border border-gray-200 bg-slate-100 text-slate-900 text-xs font-bold">Clean Minimal</button>
+              <button data-bg="bg-animated-glass" class="bg-btn px-3 py-2.5 rounded-xl border border-gray-200 bg-emerald-100 text-emerald-950 text-xs font-bold">Animated Glass</button>
+            </div>
+          </div>
+
+          <!-- Edit Language & Region -->
+          <div class="bg-white/95 rounded-3xl kasavu-frame p-6 space-y-4">
+            <h3 class="font-serif-kerala text-xl font-bold text-emerald-950 flex items-center gap-2">
+              <i data-lucide="globe-2" class="w-5 h-5 text-amber-600"></i> Language &amp; Region
+            </h3>
+            <p class="text-xs text-gray-600">
+              Current: <strong id="settings-lang-label">English</strong> • <strong id="settings-region-label">India</strong>
+            </p>
+            <div class="flex flex-wrap gap-3">
+              <button type="button" onclick="showPage(3)" class="px-4 py-2 rounded-xl bg-emerald-800 text-white text-xs font-bold hover:bg-emerald-700">Edit Language</button>
+              <button type="button" onclick="showPage(4)" class="px-4 py-2 rounded-xl bg-emerald-800 text-white text-xs font-bold hover:bg-emerald-700">Edit Region</button>
+            </div>
+          </div>
+
+          <!-- Admin Redeem Code & Sign Out -->
+          <div class="bg-white/95 rounded-3xl kasavu-frame p-6 space-y-4">
+            <h3 class="font-serif-kerala text-xl font-bold text-emerald-950 flex items-center gap-2">
+              <i data-lucide="shield" class="w-5 h-5 text-amber-600"></i> Account &amp; Access
+            </h3>
+            <form id="settings-admin-form" class="flex gap-2">
+              <input id="settings-admin-code" type="password" placeholder="Admin Redeem Code"
+                class="flex-1 px-3 py-2 rounded-xl border border-emerald-200 text-xs focus:outline-none focus:border-emerald-700" />
+              <button type="submit" class="px-4 py-2 rounded-xl bg-emerald-800 text-white text-xs font-bold">Apply</button>
+            </form>
+            <button type="button" id="btn-signout" class="w-full py-2.5 rounded-xl border border-red-200 bg-red-50 text-red-700 text-xs font-bold hover:bg-red-100 flex items-center justify-center gap-2">
+              <i data-lucide="log-out" class="w-4 h-4"></i> Sign-out
+            </button>
+          </div>
+
+          <!-- Freezing Tab & Clear Data (Admin Only) -->
+          <div id="settings-admin-controls" class="hidden md:col-span-2 bg-white/95 rounded-3xl kasavu-frame p-6 space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <h3 class="font-serif-kerala text-xl font-bold text-emerald-950">Admin Controls</h3>
+                <p class="text-xs text-gray-500">Freeze tabs during updates or clear stored site data.</p>
+              </div>
+              <button type="button" id="btn-clear-data" class="px-4 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold flex items-center gap-1.5">
+                <i data-lucide="trash-2" class="w-4 h-4"></i> Clear All Data
+              </button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <label class="flex items-center justify-between bg-emerald-50 border border-emerald-200 rounded-2xl p-4 cursor-pointer">
+                <span class="text-sm font-semibold text-emerald-950">Freeze Projects Tab</span>
+                <input type="checkbox" id="freeze-projects" class="w-4 h-4 accent-emerald-800" />
+              </label>
+              <label class="flex items-center justify-between bg-emerald-50 border border-emerald-200 rounded-2xl p-4 cursor-pointer">
+                <span class="text-sm font-semibold text-emerald-950">Freeze Community Tab</span>
+                <input type="checkbox" id="freeze-community" class="w-4 h-4 accent-emerald-800" />
+              </label>
+              <label class="flex items-center justify-between bg-emerald-50 border border-emerald-200 rounded-2xl p-4 cursor-pointer">
+                <span class="text-sm font-semibold text-emerald-950">Freeze Notifications Tab</span>
+                <input type="checkbox" id="freeze-notifications" class="w-4 h-4 accent-emerald-800" />
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="py-5 text-center text-xs text-emerald-900/60 border-t border-amber-200/60 bg-white/60">
+      © 2026 Muhammed Razin PK • Razin's own projects publishing site
+    </footer>
+  </section>
+
+  <!-- =========================================================
+       CONFIRMATION MODAL (Cancel / Confirm)
+  ========================================================== -->
+  <div id="confirm-modal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/55 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 kasavu-frame text-center shadow-2xl">
+      <div class="w-12 h-12 rounded-2xl bg-red-100 text-red-600 flex items-center justify-center mx-auto mb-3">
+        <i data-lucide="alert-triangle" class="w-6 h-6"></i>
+      </div>
+      <h3 id="confirm-modal-title" class="text-lg font-bold text-gray-900 mb-1">Confirm Action</h3>
+      <p id="confirm-modal-msg" class="text-sm text-gray-600 mb-6">Are you sure you want to proceed?</p>
+      <div class="flex gap-3 justify-center">
+        <button type="button" id="confirm-modal-cancel" class="flex-1 py-2.5 rounded-xl border border-gray-300 bg-white text-gray-700 text-sm font-semibold hover:bg-gray-50">Cancel</button>
+        <button type="button" id="confirm-modal-ok" class="flex-1 py-2.5 rounded-xl bg-red-600 text-white text-sm font-bold hover:bg-red-700">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       GOOGLE ACCOUNT CHOOSER MODAL (Graceful Fallback)
+  ========================================================== -->
+  <div id="google-modal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/55 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-gray-200">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-base font-bold text-gray-900">Choose a Gmail account</h3>
+        <button type="button" id="google-modal-close" class="text-gray-400 hover:text-gray-700">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <p class="text-xs text-gray-500 mb-4">Select an account to continue to Razin's projects publishing site:</p>
+      <div class="space-y-2 mb-4">
+        <button type="button" data-gemail="guest.member@gmail.com" class="g-acct-btn w-full flex items-center gap-3 p-3 rounded-xl border border-gray-200 hover:bg-emerald-50 text-left">
+          <div class="w-9 h-9 rounded-full bg-emerald-700 text-white flex items-center justify-center font-bold text-sm">G</div>
+          <div>
+            <p class="text-sm font-semibold text-gray-900">Guest Member</p>
+            <p class="text-xs text-gray-500">guest.member@gmail.com</p>
+          </div>
+        </button>
+        <button type="button" data-gemail="razin.dev@gmail.com" class="g-acct-btn w-full flex items-center gap-3 p-3 rounded-xl border border-gray-200 hover:bg-emerald-50 text-left">
+          <div class="w-9 h-9 rounded-full bg-amber-600 text-white flex items-center justify-center font-bold text-sm">R</div>
+          <div>
+            <p class="text-sm font-semibold text-gray-900">Razin Developer</p>
+            <p class="text-xs text-gray-500">razin.dev@gmail.com</p>
+          </div>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       APPLICATION LOGIC
+  ========================================================== -->
+  <script>
+    const ADMIN_SECRET = "Razin-2026";
+    const STORAGE_KEY = "razin_site_state_v1";
+    const AUTH_FLAG_KEY = "razin_auth_completed";
+
+    const LANGUAGES = [
+      { code: "hi", native: "हिन्दी", name: "Hindi" },
+      { code: "en", native: "English", name: "English" },
+      { code: "es", native: "Español", name: "Spanish" },
+      { code: "ar", native: "العربية", name: "Arabic" },
+      { code: "zh", native: "中文", name: "Chinese" },
+      { code: "ko", native: "한국어", name: "Korean" },
+      { code: "ta", native: "தமிழ்", name: "Tamil" },
+      { code: "ml", native: "മലയാളം", name: "Malayalam" },
+      { code: "fr", native: "Français", name: "French" },
+      { code: "de", native: "Deutsch", name: "German" },
+      { code: "pt", native: "Português", name: "Portuguese" },
+      { code: "ru", native: "Русский", name: "Russian" },
+      { code: "ja", native: "日本語", name: "Japanese" },
+      { code: "id", native: "Bahasa Indonesia", name: "Indonesian" },
+      { code: "it", native: "Italiano", name: "Italian" }
+    ];
+
+    const REGIONS = [
+      { name: "India", flag: "🇮🇳" }, { name: "Australia", flag: "🇦🇺" },
+      { name: "Bangladesh", flag: "🇧🇩" }, { name: "UAE", flag: "🇦🇪" },
+      { name: "Japan", flag: "🇯🇵" }, { name: "China", flag: "🇨🇳" },
+      { name: "Saudi Arabia", flag: "🇸🇦" }, { name: "Algeria", flag: "🇩🇿" },
+      { name: "United States", flag: "🇺🇸" }, { name: "United Kingdom", flag: "🇬🇧" },
+      { name: "Germany", flag: "🇩🇪" }, { name: "Singapore", flag: "🇸🇬" },
+      { name: "Malaysia", flag: "🇲🇾" }, { name: "Qatar", flag: "🇶🇦" },
+      { name: "South Korea", flag: "🇰🇷" }
+    ];
+
+    const FESTIVALS = [
+      { id: "default", label: "Classic Kerala", emoji: "🪔" },
+      { id: "xmas",    label: "X-mas",          emoji: "❄️" },
+      { id: "onam",    label: "Onam",           emoji: "🌼" },
+      { id: "diwali",  label: "Diwali",         emoji: "✨" },
+      { id: "eid",     label: "Eid",            emoji: "🌙" },
+      { id: "newyear", label: "New Year",       emoji: "🎉" },
+      { id: "rainy",   label: "Rainy Season",   emoji: "🌧️" },
+      { id: "winter",  label: "Winter",         emoji: "🌨️" },
+      { id: "summer",  label: "Summer",         emoji: "☀️" },
+      { id: "autumn",  label: "Autumn",         emoji: "🍂" },
+      { id: "vishu",   label: "Vishu",          emoji: "🌻" }
+    ];
+
+    const TRANSLATIONS = {
+      en: {
+        siteTitle: "Razin's own projects publishing site",
+        siteTitleShort: "Razin's Projects",
+        signInTitle: "Sign In",
+        signInBtn: "Sign-in",
+        confirmBtn: "Confirm",
+        selectLanguageTitle: "Select Your Language",
+        selectRegionTitle: "select your Region",
+        congratsText: "congratulations",
+        authCompletedText: "your authentication is completed",
+        hiWelcome: "Hi welcome",
+        viewProjectsBtn: "view Razin's projects",
+        tabProjects: "Projects",
+        tabCommunity: "Community",
+        tabNotifications: "Notifications",
+        tabAdmin: "Admin Studio",
+        tabSettings: "Settings",
+        communityTitle: "Community & Reviews",
+        notifSpaceTitle: "Notification Space"
+      },
+      hi: {
+        siteTitle: "रज़ीन की अपनी परियोजना प्रकाशन साइट",
+        siteTitleShort: "रज़ीन प्रोजेक्ट्स",
+        signInTitle: "साइन इन करें",
+        signInBtn: "साइन-इन",
+        confirmBtn: "पुष्टि करें",
+        selectLanguageTitle: "अपनी भाषा चुनें",
+        selectRegionTitle: "अपना क्षेत्र चुनें",
+        congratsText: "बधाई हो",
+        authCompletedText: "आपका प्रमाणीकरण पूरा हो गया है",
+        hiWelcome: "नमस्ते, आपका स्वागत है",
+        viewProjectsBtn: "रज़ीन के प्रोजेक्ट देखें",
+        tabProjects: "प्रोजेक्ट्स",
+        tabCommunity: "समुदाय",
+        tabNotifications: "सूचनाएं",
+        tabAdmin: "एडमिन स्टूडियो",
+        tabSettings: "सेटिंग्स",
+        communityTitle: "समुदाय और समीक्षाएं",
+        notifSpaceTitle: "सूचना स्थान"
+      },
+      ml: {
+        siteTitle: "റസീനിന്റെ സ്വന്തം പ്രോജക്ട് പബ്ലിഷിംഗ് സൈറ്റ്",
+        siteTitleShort: "റസീൻ പ്രോജക്ടുകൾ",
+        signInTitle: "സൈൻ ഇൻ ചെയ്യുക",
+        signInBtn: "സൈൻ-ഇൻ",
+        confirmBtn: "സ്ഥിരീകരിക്കുക",
+        selectLanguageTitle: "നിങ്ങളുടെ ഭാഷ തിരഞ്ഞെടുക്കുക",
+        selectRegionTitle: "നിങ്ങളുടെ പ്രദേശം തിരഞ്ഞെടുക്കുക",
+        congratsText: "അഭിനന്ദനങ്ങൾ",
+        authCompletedText: "നിങ്ങളുടെ പ്രാമാണീകരണം പൂർത്തിയായി",
+        hiWelcome: "ഹായ് സ്വാഗതം",
+        viewProjectsBtn: "റസീനിന്റെ പ്രോജക്ടുകൾ കാണുക",
+        tabProjects: "പ്രോജക്ടുകൾ",
+        tabCommunity: "കമ്മ്യൂണിറ്റി",
+        tabNotifications: "അറിയിപ്പുകൾ",
+        tabAdmin: "അഡ്മിൻ സ്റ്റുഡിയോ",
+        tabSettings: "സെറ്റിംഗ്സ്",
+        communityTitle: "കമ്മ്യൂണിറ്റി & അവലോകനങ്ങൾ",
+        notifSpaceTitle: "അറിയിപ്പ് ഇടം"
+      },
+      ta: {
+        siteTitle: "ரஸீனின் சொந்த திட்ட வெளியீட்டு தளம்",
+        siteTitleShort: "ரஸீன் திட்டங்கள்",
+        signInTitle: "உள்நுழைக",
+        signInBtn: "உள்நுழை",
+        confirmBtn: "உறுதிப்படுத்து",
+        selectLanguageTitle: "உங்கள் மொழியைத் தேர்ந்தெடுக்கவும்",
+        selectRegionTitle: "உங்கள் பகுதியைத் தேர்ந்தெடுக்கவும்",
+        congratsText: "வாழ்த்துக்கள்",
+        authCompletedText: "உங்கள் அங்கீகாரம் முடிந்தது",
+        hiWelcome: "வணக்கம், வரவேற்கிறோம்",
+        viewProjectsBtn: "ரஸீனின் திட்டங்களைப் பார்க்கவும்",
+        tabProjects: "திட்டங்கள்",
+        tabCommunity: "சமூகம்",
+        tabNotifications: "அறிவிப்புகள்",
+        tabAdmin: "நிர்வாக ஸ்டுடியோ",
+        tabSettings: "அமைப்புகள்",
+        communityTitle: "சமூகம் & மதிப்புரைகள்",
+        notifSpaceTitle: "அறிவிப்பு இடம்"
+      },
+      es: {
+        siteTitle: "Sitio de publicación de proyectos de Razin",
+        siteTitleShort: "Proyectos de Razin",
+        signInTitle: "Iniciar sesión",
+        signInBtn: "Entrar",
+        confirmBtn: "Confirmar",
+        selectLanguageTitle: "Selecciona tu idioma",
+        selectRegionTitle: "select your Region",
+        congratsText: "felicitaciones",
+        authCompletedText: "tu autenticación está completa",
+        hiWelcome: "Hola bienvenido",
+        viewProjectsBtn: "ver proyectos de Razin",
+        tabProjects: "Proyectos",
+        tabCommunity: "Comunidad",
+        tabNotifications: "Notificaciones",
+        tabAdmin: "Admin Studio",
+        tabSettings: "Ajustes"
+      },
+      ar: {
+        siteTitle: "موقع رازين لنشر المشاريع",
+        siteTitleShort: "مشاريع رازين",
+        signInTitle: "تسجيل الدخول",
+        signInBtn: "دخول",
+        confirmBtn: "تأكيد",
+        selectLanguageTitle: "اختر لغتك",
+        selectRegionTitle: "اختر منطقتك",
+        congratsText: "تهانينا",
+        authCompletedText: "تم إكمال التحقق بنجاح",
+        hiWelcome: "مرحباً بك",
+        viewProjectsBtn: "عرض مشاريع رازين",
+        tabProjects: "المشاريع",
+        tabCommunity: "المجتمع",
+        tabNotifications: "الإشعارات",
+        tabAdmin: "لوحة المدير",
+        tabSettings: "الإعدادات"
+      },
+      fr: {
+        siteTitle: "Site de publication des projets de Razin",
+        siteTitleShort: "Projets de Razin",
+        signInTitle: "Connexion",
+        signInBtn: "Se connecter",
+        confirmBtn: "Confirmer",
+        selectLanguageTitle: "Choisissez votre langue",
+        selectRegionTitle: "select your Region",
+        congratsText: "félicitations",
+        authCompletedText: "votre authentification est terminée",
+        hiWelcome: "Bonjour bienvenue",
+        viewProjectsBtn: "voir les projets de Razin",
+        tabProjects: "Projets",
+        tabCommunity: "Communauté",
+        tabNotifications: "Notifications",
+        tabAdmin: "Admin Studio",
+        tabSettings: "Paramètres"
+      }
+    };
+
+    const defaultState = {
+      userEmail: "",
+      userName: "",
+      userPhoto: "",
+      isAdmin: false,
+      language: "en",
+      region: "India",
+      theme: "emerald",
+      customTheme: null,
+      bgClass: "bg-kerala-pattern",
+      festival: "default",
+      githubUrl: "https://github.com",
+      frozenTabs: { projects: false, community: false, notifications: false },
+      projects: [],
+      reviews: [],
+      alerts: [],
+      notifications: []
+    };
+
+    let state = loadState();
+    let uploadedFileData = null;
+    let uploadedImageData = null;
+    let communityFilter = "all";
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) return { ...defaultState, ...JSON.parse(saved) };
+      } catch (e) {}
+      return { ...defaultState };
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        showToast("Storage limit reached for large file.", "error");
+      }
+    }
+
+    // ---- Web Audio Vibrant Chime ----
+    function playChime() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const now = ctx.currentTime;
+        const notes = [523.25, 659.25, 783.99, 1046.5];
+        notes.forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, now + i * 0.09);
+          gain.gain.setValueAtTime(0.001, now + i * 0.09);
+          gain.gain.exponentialRampToValueAtTime(0.14, now + i * 0.09 + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.09 + 0.45);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + i * 0.09);
+          osc.stop(now + i * 0.09 + 0.46);
+        });
+      } catch (e) {}
+    }
+
+    // ---- Toast ----
+    function showToast(msg, type = "success") {
+      const box = document.getElementById("toast-container");
+      const el = document.createElement("div");
+      const colors = type === "error"
+        ? "bg-red-600 text-white border-red-400"
+        : "bg-emerald-900 text-amber-100 border-amber-400";
+      el.className = `pointer-events-auto px-4 py-3 rounded-2xl border shadow-xl text-xs sm:text-sm font-semibold transition-all ${colors}`;
+      el.textContent = msg;
+      box.appendChild(el);
+      setTimeout(() => { el.style.opacity = "0"; setTimeout(() => el.remove(), 300); }, 3200);
+    }
+
+    // ---- Confirm Modal ----
+    let confirmCallback = null;
+    function openConfirm(title, message, onConfirm) {
+      document.getElementById("confirm-modal-title").textContent = title;
+      document.getElementById("confirm-modal-msg").textContent = message;
+      confirmCallback = onConfirm;
+      const modal = document.getElementById("confirm-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+    function closeConfirm() {
+      const modal = document.getElementById("confirm-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      confirmCallback = null;
+    }
+    document.getElementById("confirm-modal-cancel").addEventListener("click", closeConfirm);
+    document.getElementById("confirm-modal-ok").addEventListener("click", () => {
+      if (confirmCallback) confirmCallback();
+      closeConfirm();
+    });
+
+    // ---- Page Routing ----
+    function showPage(numOrMain) {
+      document.querySelectorAll(".page-section").forEach(s => s.classList.remove("active"));
+      const id = numOrMain === "main" ? "page-main" : `page-${numOrMain}`;
+      document.getElementById(id).classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      if (numOrMain === 5) launchConfetti();
+      if (numOrMain === "main") renderAll();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // ---- Translation ----
+    function applyTranslations() {
+      const dict = { ...TRANSLATIONS.en, ...(TRANSLATIONS[state.language] || {}) };
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.textContent = dict[key];
+      });
+      const langObj = LANGUAGES.find(l => l.code === state.language) || LANGUAGES[1];
+      document.getElementById("settings-lang-label").textContent = `${langObj.native} (${langObj.name})`;
+      document.getElementById("settings-region-label").textContent = state.region;
+    }
+
+    // ---- Theme & Background ----
+    function applyThemeAndBg() {
+      const root = document.documentElement;
+      if (state.customTheme && state.customTheme.cssVariables) {
+        document.body.className = `custom-theme-active min-h-screen`;
+        Object.entries(state.customTheme.cssVariables).forEach(([k, v]) => root.style.setProperty(k, v));
+      } else {
+        ["--primary", "--secondary", "--accent", "--bg-page", "--surface", "--text-main", "--font-family"].forEach(k => root.style.removeProperty(k));
+        document.body.className = `theme-${state.theme} ${state.bgClass} min-h-screen`;
+      }
+    }
+
+    function launchConfetti() {
+      const box = document.getElementById("confetti-box");
+      if (!box) return;
+      box.innerHTML = "";
+      const colors = ["#fbbf24", "#34d399", "#f472b6", "#60a5fa", "#fde047"];
+      for (let i = 0; i < 42; i++) {
+        const c = document.createElement("div");
+        c.className = "confetti-piece";
+        c.style.left = `${Math.random() * 100}%`;
+        c.style.background = colors[i % colors.length];
+        c.style.animationDuration = `${2.4 + Math.random() * 2.5}s`;
+        c.style.animationDelay = `${Math.random() * 2}s`;
+        box.appendChild(c);
+      }
+      const summary = document.getElementById("welcome-user-summary");
+      const avatarHtml = state.userPhoto
+        ? `<img src="${state.userPhoto}" alt="" class="w-10 h-10 rounded-full mx-auto mb-2 border-2 border-amber-300 object-cover" />`
+        : "";
+      const displayIdentity = state.userName ? `${state.userName} (${state.userEmail})` : (state.userEmail || "Guest");
+      summary.innerHTML = `${avatarHtml}<p>Signed in as <strong>${displayIdentity}</strong> • Language: ${state.language.toUpperCase()} • Region: ${state.region}</p>`;
+    }
+
+    // ---- Render Language & Region Grids ----
+    function buildOnboardingGrids() {
+      const lGrid = document.getElementById("language-grid");
+      lGrid.innerHTML = LANGUAGES.map(l => `
+        <button type="button" data-lang="${l.code}" class="lang-btn p-3.5 rounded-2xl border-2 text-center transition-all ${state.language === l.code ? 'border-emerald-700 bg-emerald-50 shadow-md scale-[1.03]' : 'border-emerald-100 bg-white hover:border-amber-400'}">
+          <p class="text-base sm:text-lg font-bold text-emerald-950">${l.native}</p>
+          <p class="text-[11px] text-gray-500 mt-0.5">${l.name}</p>
+        </button>
+      `).join("");
+      lGrid.querySelectorAll(".lang-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.language = btn.dataset.lang;
+          buildOnboardingGrids();
+        });
+      });
+
+      const rGrid = document.getElementById("region-grid");
+      rGrid.innerHTML = REGIONS.map(r => `
+        <button type="button" data-region="${r.name}" class="region-btn p-3.5 rounded-2xl border-2 text-center transition-all ${state.region === r.name ? 'border-emerald-700 bg-emerald-50 shadow-md scale-[1.03]' : 'border-emerald-100 bg-white hover:border-amber-400'}">
+          <p class="text-2xl mb-1">${r.flag}</p>
+          <p class="text-xs font-bold text-emerald-950">${r.name}</p>
+        </button>
+      `).join("");
+      rGrid.querySelectorAll(".region-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.region = btn.dataset.region;
+          buildOnboardingGrids();
+        });
+      });
+    }
+
+    // ---- Admin Mode UI ----
+    function renderRoleUI() {
+      const badge = document.getElementById("role-badge");
+      if (state.isAdmin) {
+        badge.textContent = "Admin • Developer";
+        badge.className = "px-2 py-0.5 rounded-full font-bold bg-amber-400 text-emerald-950";
+      } else {
+        badge.textContent = "Guest";
+        badge.className = "px-2 py-0.5 rounded-full font-semibold bg-emerald-100 text-emerald-800";
+      }
+      document.getElementById("admin-locked-view").classList.toggle("hidden", state.isAdmin);
+      document.getElementById("admin-studio-view").classList.toggle("hidden", !state.isAdmin);
+      document.getElementById("settings-admin-controls").classList.toggle("hidden", !state.isAdmin);
+      document.getElementById("admin-github-editor").classList.toggle("hidden", !state.isAdmin);
+      document.getElementById("alert-form").classList.toggle("hidden", !state.isAdmin);
+      document.getElementById("guest-alert-note").classList.toggle("hidden", state.isAdmin);
+      document.getElementById("notif-form").classList.toggle("hidden", !state.isAdmin);
+      const alertOpt = document.getElementById("comm-alert-option");
+      if (alertOpt) alertOpt.classList.toggle("hidden", !state.isAdmin);
+      const fBox = document.getElementById("festival-buttons");
+      fBox.innerHTML = FESTIVALS.map(f => `
+        <button type="button" data-fest="${f.id}" class="fest-btn px-3 py-2 rounded-xl border text-xs font-bold flex items-center gap-1.5 transition-all ${state.festival === f.id ? 'bg-emerald-800 text-amber-200 border-amber-400' : 'bg-emerald-50 text-emerald-900 border-emerald-200 hover:bg-emerald-100'}">
+          <span>${f.emoji}</span> ${f.label}
+        </button>
+      `).join("");
+      fBox.querySelectorAll(".fest-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.festival = btn.dataset.fest;
+          saveState();
+          renderFestivalEffect();
+          renderRoleUI();
+          showToast(`Festival mode set to ${btn.textContent.trim()}`);
+        });
+      });
+
+      // Freeze checkboxes
+      document.getElementById("freeze-projects").checked = !!state.frozenTabs.projects;
+      document.getElementById("freeze-community").checked = !!state.frozenTabs.community;
+      document.getElementById("freeze-notifications").checked = !!state.frozenTabs.notifications;
+
+      // Apply freeze overlays for guests
+      ["projects", "community", "notifications"].forEach(tab => {
+        const isFrozen = state.frozenTabs[tab] && !state.isAdmin;
+        document.getElementById(`${tab}-frozen-banner`).classList.toggle("hidden", !isFrozen);
+        document.getElementById(`${tab}-container`).classList.toggle("hidden", isFrozen);
+      });
+    }
+
+    // ---- Projects Renderer ----
+    function renderProjects() {
+      const ghLink = document.getElementById("github-display-link");
+      ghLink.href = state.githubUrl;
+      ghLink.textContent = state.githubUrl;
+
+      const grid = document.getElementById("projects-grid");
+      const empty = document.getElementById("projects-empty");
+
+      if (!state.projects.length) {
+        grid.innerHTML = "";
+        empty.classList.remove("hidden");
+        return;
+      }
+      empty.classList.add("hidden");
+
+      grid.innerHTML = state.projects.map(p => `
+        <article class="bg-white/95 rounded-3xl kasavu-frame overflow-hidden flex flex-col">
+          <div class="h-44 bg-gradient-to-br from-emerald-900 to-emerald-700 relative overflow-hidden">
+            ${p.image
+              ? `<img src="${p.image}" alt="${p.title}" class="w-full h-full object-cover" onerror="this.style.display='none'"/>`
+              : `<div class="w-full h-full flex items-center justify-center text-amber-200 font-serif-kerala text-5xl font-bold opacity-80">${p.title.charAt(0)}</div>`
+            }
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-emerald-950/80 text-amber-200 text-[10px] font-bold uppercase tracking-wider backdrop-blur">${p.category || 'Web App'}</span>
+            <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-amber-400 text-emerald-950 text-[11px] font-bold shadow">${p.version}</span>
+          </div>
+          <div class="p-5 flex-1 flex flex-col gap-3">
+            <div>
+              <h3 class="font-serif-kerala text-xl font-bold text-emerald-950">${p.title}</h3>
+              <p class="text-xs text-gray-600 mt-1 leading-relaxed">${p.description}</p>
+              ${p.changelog ? `<div class="mt-2 bg-amber-50/70 border border-amber-200 rounded-xl px-3 py-1.5 text-[11px] text-amber-950"><strong>Changelog:</strong> ${p.changelog}</div>` : ''}
+            </div>
+            ${p.tags ? `<div class="flex flex-wrap gap-1.5">${p.tags.split(',').map(t => `<span class="px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-[10px] font-semibold">${t.trim()}</span>`).join('')}</div>` : ''}
+
+            <div class="flex items-center gap-4 text-[11px] font-semibold text-gray-500">
+              <span>⬇️ ${p.downloads || 0} downloads</span>
+              <span>👁️ ${p.views || 0} views</span>
+            </div>
+
+            <div class="flex flex-wrap gap-2 pt-1 mt-auto">
+              ${p.demoUrl ? `<a href="${p.demoUrl}" target="_blank" rel="noopener" onclick="incrementView('${p.id}')" class="px-3 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-bold inline-flex items-center gap-1">Live Demo</a>` : ''}
+              ${p.repoUrl ? `<a href="${p.repoUrl}" target="_blank" rel="noopener" class="px-3 py-2 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-800 text-xs font-bold inline-flex items-center gap-1">GitHub Repo</a>` : ''}
+              <button type="button" onclick="downloadProject('${p.id}')" class="btn-green px-3.5 py-2 rounded-xl text-xs font-bold inline-flex items-center gap-1">Download this project</button>
+              ${state.isAdmin ? `<button type="button" onclick="startEditProject('${p.id}')" class="px-3 py-2 rounded-xl bg-emerald-100 hover:bg-emerald-200 text-emerald-900 text-xs font-bold">Edit</button>` : ''}
+              ${state.isAdmin ? `<button type="button" onclick="confirmDeleteProject('${p.id}')" class="px-3 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 text-xs font-bold">Delete</button>` : ''}
+            </div>
+
+            <!-- Comments Box -->
+            <div class="pt-3 mt-2 border-t border-emerald-100 space-y-2">
+              <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-900">Comments (${(p.comments || []).length})</p>
+              <div class="space-y-1.5 max-h-32 overflow-y-auto">
+                ${(p.comments || []).map(c => `
+                  <div class="flex items-start justify-between gap-2 bg-emerald-50/70 rounded-xl px-3 py-1.5 text-xs">
+                    <div><span class="font-bold text-emerald-900">${c.author}:</span> ${c.text}</div>
+                    <button type="button" onclick="confirmDeleteComment('${p.id}','${c.id}')" class="text-red-500 hover:text-red-700 text-[10px] font-bold shrink-0">Delete</button>
+                  </div>
+                `).join('')}
+              </div>
+              <form onsubmit="addProjectComment(event, '${p.id}')" class="flex gap-1.5">
+                <input type="text" placeholder="Add a comment..." required
+                  class="flex-1 px-3 py-1.5 rounded-xl border border-emerald-200 text-xs focus:outline-none focus:border-emerald-600" />
+                <button type="submit" class="px-3 py-1.5 rounded-xl bg-emerald-800 text-white text-xs font-bold">Post</button>
+              </form>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function incrementView(id) {
+      const p = state.projects.find(x => x.id === id);
+      if (!p) return;
+      p.views = (p.views || 0) + 1;
+      saveState();
+      renderProjects();
+    }
+
+    function downloadProject(id) {
+      const p = state.projects.find(x => x.id === id);
+      if (!p) return;
+      p.downloads = (p.downloads || 0) + 1;
+      saveState();
+      renderProjects();
+      if (p.fileData && p.fileName) {
+        const a = document.createElement("a");
+        a.href = p.fileData;
+        a.download = p.fileName;
+        a.click();
+      } else {
+        const blob = new Blob([`${p.title} (${p.version})\nCategory: ${p.category || 'Web App'}\n\n${p.description}\n\nChangelog:\n${p.changelog || 'Initial release'}\n\nPublished by Muhammed Razin PK`], { type: "text/plain" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = `${p.title.replace(/\s+/g, "_")}_${p.version}.txt`;
+        a.click();
+      }
+      showToast(`Downloading ${p.title}...`);
+    }
+
+    function startEditProject(id) {
+      const p = state.projects.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById("editing-proj-id").value = p.id;
+      document.getElementById("proj-title").value = p.title;
+      document.getElementById("proj-version").value = p.version;
+      document.getElementById("proj-category").value = p.category || "Web App";
+      document.getElementById("proj-desc").value = p.description;
+      document.getElementById("proj-changelog").value = p.changelog || "";
+      document.getElementById("proj-demo").value = p.demoUrl || "";
+      document.getElementById("proj-repo").value = p.repoUrl || "";
+      document.getElementById("proj-image").value = p.image || "";
+      document.getElementById("proj-tags").value = p.tags || "";
+      document.getElementById("studio-heading").textContent = `Editing: ${p.title}`;
+      document.getElementById("btn-publish-submit").innerHTML = `<i data-lucide="save" class="w-4 h-4"></i> Save Changes`;
+      document.getElementById("btn-cancel-edit").classList.remove("hidden");
+      document.querySelector('[data-tab="admin"]').click();
+      if (window.lucide) lucide.createIcons();
+    }
+    // ---- Major & Community Comment Box Renderer ----
+    function renderCommunity() {
+      const rList = document.getElementById("reviews-list");
+      const items = state.reviews.filter(r => communityFilter === "all" || (r.type || "Review") === communityFilter);
+
+      const typeColors = {
+        "Review": "bg-emerald-100 text-emerald-800",
+        "Bug Report": "bg-red-100 text-red-800",
+        "Feature Request": "bg-blue-100 text-blue-800",
+        "Admin Alert": "bg-amber-200 text-amber-950"
+      };
+      const statusColors = {
+        "Open": "bg-amber-100 text-amber-800 border-amber-300",
+        "Fixed": "bg-emerald-100 text-emerald-800 border-emerald-300",
+        "Resolved": "bg-gray-100 text-gray-700 border-gray-300"
+      };
+
+      rList.innerHTML = items.length
+        ? items.map(r => {
+            const type = r.type || "Review";
+            const status = r.status || "Open";
+            return `
+            <div class="bg-white border border-emerald-100 rounded-2xl p-4 sm:p-5 space-y-3 shadow-sm">
+              <div class="flex flex-wrap items-start justify-between gap-2">
+                <div>
+                  <div class="flex flex-wrap items-center gap-2 mb-1">
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${typeColors[type] || typeColors.Review}">${type}</span>
+                    ${(type === "Bug Report" || type === "Feature Request") ? `<span class="px-2 py-0.5 rounded-full border text-[10px] font-bold ${statusColors[status] || statusColors.Open}">${status}</span>` : ''}
+                    <span class="text-xs font-bold text-emerald-900">${r.author}</span>
+                    <span class="text-[11px] text-gray-400">• ${r.time}</span>
+                  </div>
+                  ${r.title ? `<h4 class="text-sm font-bold text-emerald-950">${r.title}</h4>` : ''}
+                  <p class="text-sm text-gray-700 mt-1">${r.text}</p>
+                </div>
+                <div class="flex items-center gap-2">
+                  ${state.isAdmin && (type === "Bug Report" || type === "Feature Request") ? `
+                    <select onchange="setCommStatus('${r.id}', this.value)" class="text-[11px] font-bold rounded-lg border border-emerald-200 px-2 py-1 bg-emerald-50">
+                      <option value="Open" ${status === "Open" ? "selected" : ""}>Open</option>
+                      <option value="Fixed" ${status === "Fixed" ? "selected" : ""}>Fixed</option>
+                      <option value="Resolved" ${status === "Resolved" ? "selected" : ""}>Resolved</option>
+                    </select>
+                  ` : ''}
+                  ${state.isAdmin ? `<button type="button" onclick="confirmDeleteReview('${r.id}')" class="text-xs font-bold text-red-600 hover:underline">Delete</button>` : ''}
+                </div>
+              </div>
+
+              <!-- Threaded Replies -->
+              <div class="pl-3 sm:pl-4 border-l-2 border-emerald-200 space-y-2">
+                ${(r.replies || []).map(rep => `
+                  <div class="bg-emerald-50/70 rounded-xl px-3 py-2 text-xs flex items-start justify-between gap-2">
+                    <div><strong class="text-emerald-900">${rep.author}:</strong> ${rep.text} <span class="text-[10px] text-gray-400">(${rep.time})</span></div>
+                  </div>
+                `).join("")}
+                <form onsubmit="addCommReply(event, '${r.id}')" class="flex gap-1.5 pt-1">
+                  <input type="text" required placeholder="Write a reply..."
+                    class="flex-1 px-3 py-1.5 rounded-xl border border-emerald-200 text-xs focus:outline-none focus:border-emerald-600" />
+                  <button type="submit" class="px-3 py-1.5 rounded-xl bg-emerald-800 text-white text-xs font-bold">Reply</button>
+                </form>
+              </div>
+            </div>
+          `;
+          }).join("")
+        : `<p class="text-sm text-gray-400 text-center py-6">No posts in this category yet. Start the conversation!</p>`;
+    }
+
+    function setCommStatus(id, newStatus) {
+      const item = state.reviews.find(r => r.id === id);
+      if (!item) return;
+      item.status = newStatus;
+      saveState();
+      renderCommunity();
+      showToast(`Status updated to ${newStatus}`);
+    }
+
+    function addCommReply(e, id) {
+      e.preventDefault();
+      const input = e.target.querySelector("input");
+      const text = input.value.trim();
+      if (!text) return;
+      const item = state.reviews.find(r => r.id === id);
+      if (!item) return;
+      item.replies = item.replies || [];
+      item.replies.push({
+        author: state.isAdmin ? "Admin (Razin)" : (state.userName || state.userEmail.split("@")[0] || "Guest"),
+        text,
+        time: new Date().toLocaleTimeString()
+      });
+      input.value = "";
+      saveState();
+      renderCommunity();
+    }
+    // Community Sub-tab Filters
+    document.querySelectorAll(".comm-filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        communityFilter = btn.dataset.cfilter;
+        document.querySelectorAll(".comm-filter-btn").forEach(b => {
+          b.className = "comm-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold text-emerald-900";
+        });
+        btn.className = "comm-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-800 text-white";
+        renderCommunity();
+      });
+    });
+
+    document.getElementById("review-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const type = document.getElementById("comm-type").value;
+      const title = document.getElementById("comm-title").value.trim();
+      const input = document.getElementById("review-input");
+      const text = input.value.trim();
+      if (!text) return;
+      if (type === "Admin Alert" && !state.isAdmin) {
+        showToast("Only the Admin can post alerts.", "error");
+        return;
+      }
+      state.reviews.unshift({
+        id: "r_" + Date.now(),
+        type,
+        title,
+        status: "Open",
+        author: state.isAdmin ? "Admin (Razin)" : (state.userName || state.userEmail.split("@")[0] || "Guest"),
+        text,
+        time: new Date().toLocaleString(),
+        replies: []
+      });
+      document.getElementById("comm-title").value = "";
+      input.value = "";
+      saveState();
+      renderCommunity();
+      if (type === "Admin Alert") playChime();
+      showToast(`${type} posted!`);
+    });
+    // Cover image upload preview
+    const imgFileInput = document.getElementById("proj-image-file");
+    if (imgFileInput) {
+      imgFileInput.addEventListener("change", (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          uploadedImageData = reader.result;
+          const prev = document.getElementById("proj-image-preview");
+          prev.src = uploadedImageData;
+          prev.classList.remove("hidden");
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // Project file upload (up to 5MB)
+    document.getElementById("proj-file").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      if (file.size > 5 * 1024 * 1024) {
+        showToast("File exceeds 5MB limit.", "error");
+        e.target.value = "";
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        uploadedFileData = { fileName: file.name, fileData: reader.result };
+        document.getElementById("file-drop-text").textContent = `Ready to upload: ${file.name} (${(file.size / 1024).toFixed(1)} KB)`;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    function resetPublishForm() {
+      document.getElementById("publish-project-form").reset();
+      document.getElementById("editing-proj-id").value = "";
+      document.getElementById("studio-heading").textContent = "Publish a New Project";
+      document.getElementById("btn-publish-submit").innerHTML = `<i data-lucide="rocket" class="w-4 h-4"></i> Publish Project`;
+      document.getElementById("btn-cancel-edit").classList.add("hidden");
+      document.getElementById("proj-image-preview").classList.add("hidden");
+      document.getElementById("file-drop-text").textContent = "Click or drop a file here (.zip, .html, .pdf, .apk, etc.)";
+      uploadedFileData = null;
+      uploadedImageData = null;
+      if (window.lucide) lucide.createIcons();
+    }
+    document.getElementById("btn-cancel-edit").addEventListener("click", resetPublishForm);
+
+    // Publish or Update project
+    document.getElementById("publish-project-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const editId = document.getElementById("editing-proj-id").value;
+      const imgUrl = uploadedImageData || document.getElementById("proj-image").value.trim();
+
+      if (editId) {
+        const existing = state.projects.find(p => p.id === editId);
+        if (existing) {
+          existing.title = document.getElementById("proj-title").value.trim();
+          existing.version = document.getElementById("proj-version").value.trim();
+          existing.category = document.getElementById("proj-category").value;
+          existing.description = document.getElementById("proj-desc").value.trim();
+          existing.changelog = document.getElementById("proj-changelog").value.trim();
+          existing.demoUrl = document.getElementById("proj-demo").value.trim();
+          existing.repoUrl = document.getElementById("proj-repo").value.trim();
+          if (imgUrl) existing.image = imgUrl;
+          existing.tags = document.getElementById("proj-tags").value.trim();
+          if (uploadedFileData) {
+            existing.fileName = uploadedFileData.fileName;
+            existing.fileData = uploadedFileData.fileData;
+          }
+          showToast(`Updated "${existing.title}"!`);
+        }
+      } else {
+        const proj = {
+          id: "p_" + Date.now(),
+          title: document.getElementById("proj-title").value.trim(),
+          version: document.getElementById("proj-version").value.trim(),
+          category: document.getElementById("proj-category").value,
+          description: document.getElementById("proj-desc").value.trim(),
+          changelog: document.getElementById("proj-changelog").value.trim(),
+          demoUrl: document.getElementById("proj-demo").value.trim(),
+          repoUrl: document.getElementById("proj-repo").value.trim(),
+          image: imgUrl,
+          tags: document.getElementById("proj-tags").value.trim(),
+          fileName: uploadedFileData ? uploadedFileData.fileName : null,
+          fileData: uploadedFileData ? uploadedFileData.fileData : null,
+          downloads: 0,
+          views: 0,
+          comments: []
+        };
+        state.projects.unshift(proj);
+        playChime();
+        showToast(`"${proj.title}" published!`);
+      }
+      resetPublishForm();
+      saveState();
+      renderProjects();
+    });
+
+    // Export / Import Hub Data (JSON)
+    document.getElementById("btn-export-hub").addEventListener("click", () => {
+      const payload = JSON.stringify({
+        exportedAt: new Date().toISOString(),
+        githubUrl: state.githubUrl,
+        projects: state.projects,
+        reviews: state.reviews,
+        notifications: state.notifications
+      }, null, 2);
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([payload], { type: "application/json" }));
+      a.download = "razin-hub-backup.json";
+      a.click();
+      showToast("Hub data exported!");
+    });
+    document.getElementById("import-hub-input").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const data = JSON.parse(reader.result);
+          if (Array.isArray(data.projects)) state.projects = data.projects;
+          if (Array.isArray(data.reviews)) state.reviews = data.reviews;
+          if (Array.isArray(data.notifications)) state.notifications = data.notifications;
+          if (data.githubUrl) state.githubUrl = data.githubUrl;
+          saveState();
+          renderAll();
+          showToast("Hub data imported successfully!");
+        } catch (err) {
+          showToast("Invalid Hub JSON file.", "error");
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    // Settings Themes & Import/Paste Theme JSON
+    document.querySelectorAll(".theme-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.customTheme = null;
+        state.theme = btn.dataset.theme;
+        saveState();
+        applyThemeAndBg();
+        showToast("Color theme updated!");
+      });
+    });
+
+    function applyImportedThemeJson(rawJson) {
+      try {
+        const parsed = JSON.parse(rawJson);
+        if (!parsed || !parsed.cssVariables || typeof parsed.cssVariables !== "object") {
+          throw new Error("Missing cssVariables object.");
+        }
+        state.customTheme = parsed;
+        saveState();
+        applyThemeAndBg();
+        showToast(`Applied theme "${parsed.name || "Custom Theme"}"!`);
+      } catch (err) {
+        showToast("Invalid theme JSON format.", "error");
+      }
+    }
+
+    document.getElementById("btn-apply-theme-json").addEventListener("click", () => {
+      const raw = document.getElementById("theme-json-input").value.trim();
+      if (!raw) return showToast("Paste a theme JSON first.", "error");
+      applyImportedThemeJson(raw);
+    });
+
+    document.getElementById("theme-json-file").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        document.getElementById("theme-json-input").value = reader.result;
+        applyImportedThemeJson(reader.result);
+      };
+      reader.readAsText(file);
+    });
+
+    document.getElementById("btn-reset-default-theme").addEventListener("click", () => {
+      state.customTheme = null;
+      state.theme = "emerald";
+      state.bgClass = "bg-kerala-pattern";
+      saveState();
+      applyThemeAndBg();
+      showToast("Reset to default Kerala Emerald theme.");
+    });
+
+    document.getElementById("btn-confirm-region").addEventListener("click", () => {
+      saveState();
+      showPage(5);
+    });
+
+    document.getElementById("btn-welcome-ok").addEventListener("click", () => {
+      localStorage.setItem(AUTH_FLAG_KEY, "true");
+      saveState();
+      showPage(6);
+    });
+    document.getElementById("btn-view-projects").addEventListener("click", () => showPage("main"));
+
+    // Navigation Tabs
+    document.querySelectorAll(".nav-tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const tab = btn.dataset.tab;
+        document.querySelectorAll(".nav-tab").forEach(b => {
+          b.className = "nav-tab relative px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-1.5 whitespace-nowrap transition-all text-emerald-900 hover:bg-emerald-50";
+        });
+        btn.className = "nav-tab relative px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-1.5 whitespace-nowrap transition-all bg-emerald-800 text-white shadow";
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.add("hidden"));
+        document.getElementById(`tab-${tab}`).classList.remove("hidden");
+        if (window.lucide) lucide.createIcons();
+      });
+    });
+
+    // Community Sub-tabs
+    document.getElementById("comm-sub-review").addEventListener("click", () => {
+      document.getElementById("comm-sub-review").className = "px-4 py-1.5 rounded-lg text-xs font-bold bg-emerald-800 text-white";
+      document.getElementById("comm-sub-alert").className = "px-4 py-1.5 rounded-lg text-xs font-bold text-emerald-900";
+      document.getElementById("comm-panel-review").classList.remove("hidden");
+      document.getElementById("comm-panel-alert").classList.add("hidden");
+    });
+    document.getElementById("comm-sub-alert").addEventListener("click", () => {
+      document.getElementById("comm-sub-alert").className = "px-4 py-1.5 rounded-lg text-xs font-bold bg-emerald-800 text-white";
+      document.getElementById("comm-sub-review").className = "px-4 py-1.5 rounded-lg text-xs font-bold text-emerald-900";
+      document.getElementById("comm-panel-alert").classList.remove("hidden");
+      document.getElementById("comm-panel-review").classList.add("hidden");
+    });
+
+    document.getElementById("review-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const input = document.getElementById("review-input");
+      const text = input.value.trim();
+      if (!text) return;
+      state.reviews.unshift({
+        id: "r_" + Date.now(),
+        author: state.isAdmin ? "Admin" : (state.userEmail.split("@")[0] || "Guest"),
+        text,
+        time: new Date().toLocaleString()
+      });
+      input.value = "";
+      saveState();
+      renderCommunity();
+      showToast("Review posted!");
+    });
+
+    document.getElementById("alert-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const title = document.getElementById("alert-title").value.trim();
+      const text = document.getElementById("alert-input").value.trim();
+      if (!title || !text) return;
+      state.alerts.unshift({ id: "a_" + Date.now(), title, text, time: new Date().toLocaleString() });
+      document.getElementById("alert-title").value = "";
+      document.getElementById("alert-input").value = "";
+      saveState();
+      renderCommunity();
+      playChime();
+      showToast("Community alert broadcasted!");
+    });
+
+    // Notifications
+    document.getElementById("btn-test-chime").addEventListener("click", () => {
+      playChime();
+      showToast("Vibrant notification chime played!");
+    });
+    document.getElementById("notif-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const title = document.getElementById("notif-title").value.trim();
+      const body = document.getElementById("notif-body").value.trim();
+      if (!title || !body) return;
+      state.notifications.unshift({ title, body, time: new Date().toLocaleTimeString() });
+      document.getElementById("notif-title").value = "";
+      document.getElementById("notif-body").value = "";
+      saveState();
+      renderNotifications();
+      playChime();
+      showToast("Notification sent!");
+    });
+    document.getElementById("btn-clear-notifs").addEventListener("click", () => {
+      openConfirm("Clear Notifications", "Clear all notifications from the Notification Space?", () => {
+        state.notifications = [];
+        saveState();
+        renderNotifications();
+      });
+    });
+
+    // Admin Unlock
+    function tryUnlockAdmin(code) {
+      if (code === ADMIN_SECRET) {
+        state.isAdmin = true;
+        saveState();
+        renderAll();
+        playChime();
+        showToast("Admin Mode unlocked!");
+      } else {
+        showToast("Invalid redeem code.", "error");
+      }
+    }
+    document.getElementById("admin-unlock-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      tryUnlockAdmin(document.getElementById("admin-code-input").value.trim());
+      document.getElementById("admin-code-input").value = "";
+    });
+    document.getElementById("settings-admin-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      tryUnlockAdmin(document.getElementById("settings-admin-code").value.trim());
+      document.getElementById("settings-admin-code").value = "";
+    });
+    document.getElementById("btn-exit-admin").addEventListener("click", () => {
+      state.isAdmin = false;
+      saveState();
+      renderAll();
+      showToast("Switched to Guest view.");
+    });
+
+    document.getElementById("btn-signout").addEventListener("click", async () => {
+      if (typeof window.__firebaseSignOut === "function") {
+        try { await window.__firebaseSignOut(); } catch (e) {}
+      }
+      state.isAdmin = false;
+      state.userEmail = "";
+      state.userName = "";
+      state.userPhoto = "";
+      localStorage.removeItem(AUTH_FLAG_KEY);
+      saveState();
+      showPage(1);
+      showToast("Signed out successfully.");
+    });
+
+    // Expose helpers for Firebase Auth module
+    window.__razinApp = {
+      state: () => state,
+      saveState,
+      showPage,
+      showToast,
+      renderAll,
+      AUTH_FLAG_KEY
+    };
+
+    // Navigation & Onboarding Buttons
+    document.getElementById("enter-from-logo").addEventListener("click", () => showPage(2));
+    document.getElementById("toggle-pw-vis").addEventListener("click", () => {
+      const pw = document.getElementById("signin-password");
+      pw.type = pw.type === "password" ? "text" : "password";
+    });
+    document.getElementById("btn-confirm-language").addEventListener("click", () => {
+      applyTranslations();
+      saveState();
+      showPage(4);
+    });
+    document.getElementById("btn-google-signin").addEventListener("click", () => {
+      const modal = document.getElementById("google-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    });
+    document.getElementById("google-modal-close").addEventListener("click", () => {
+      const modal = document.getElementById("google-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    });
+    document.querySelectorAll(".g-acct-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.userEmail = btn.dataset.gemail;
+        state.userName = btn.dataset.gemail.split("@")[0];
+        document.getElementById("signin-email").value = state.userEmail;
+        document.getElementById("signin-password").value = "google-verified";
+        const modal = document.getElementById("google-modal");
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+        saveState();
+        showToast(`Signed in as ${state.userEmail}`);
+        showPage(3);
+      });
+    });
+    document.getElementById("signin-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const email = document.getElementById("signin-email").value.trim();
+      const pw = document.getElementById("signin-password").value.trim();
+      const errBox = document.getElementById("signin-error");
+      if (!email || !pw) {
+        errBox.textContent = "Please enter both email address and password (or Continue with Google).";
+        errBox.classList.remove("hidden");
+        return;
+      }
+      errBox.classList.add("hidden");
+      state.userEmail = email;
+      state.userName = email.split("@")[0];
+      saveState();
+      showPage(3);
+    });
+
+    // Festival overlay renderer
+    function renderFestivalEffect() {
+      const overlay = document.getElementById("festival-overlay");
+      const badge = document.getElementById("festival-badge");
+      if (!overlay) return;
+      overlay.innerHTML = "";
+      const fest = FESTIVALS.find(f => f.id === state.festival) || FESTIVALS[0];
+      if (badge) badge.textContent = `${fest.emoji} ${fest.label}`;
+      if (fest.id === "default") return;
+      const chars = { xmas: "❄️", onam: "🌼", diwali: "✨", eid: "🌙", newyear: "🎉", rainy: "💧", winter: "🌨️", summer: "☀️", autumn: "🍂", vishu: "🌻" };
+      const ch = chars[fest.id] || "✨";
+      for (let i = 0; i < 18; i++) {
+        const p = document.createElement("span");
+        p.className = "particle";
+        p.textContent = ch;
+        p.style.left = `${Math.random() * 100}%`;
+        p.style.fontSize = `${14 + Math.random() * 14}px`;
+        p.style.animationDuration = `${4 + Math.random() * 5}s`;
+        p.style.animationDelay = `${Math.random() * 4}s`;
+        overlay.appendChild(p);
+      }
+    }
+
+    function renderNotifications() {
+      const list = document.getElementById("notifications-list");
+      const dot = document.getElementById("notif-dot");
+      if (dot) dot.classList.toggle("hidden", !state.notifications.length);
+      if (!list) return;
+      list.innerHTML = state.notifications.length
+        ? state.notifications.map(n => `
+            <div class="bg-white/75 backdrop-blur-md border border-white rounded-2xl p-4 shadow-sm">
+              <div class="flex items-center justify-between gap-2">
+                <h4 class="text-sm font-bold text-emerald-950">${n.title}</h4>
+                <span class="text-[11px] text-gray-500">${n.time}</span>
+              </div>
+              <p class="text-xs sm:text-sm text-gray-700 mt-1">${n.body}</p>
+            </div>
+          `).join("")
+        : `<p class="text-sm text-emerald-900/60 text-center py-6">No notifications yet.</p>`;
+    }
+
+    function renderAll() {
+      applyTranslations();
+      applyThemeAndBg();
+      renderFestivalEffect();
+      renderRoleUI();
+      renderProjects();
+      renderCommunity();
+      renderNotifications();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function confirmDeleteProject(id) {
+      openConfirm("Delete Project", "Are you sure you want to delete this project?", () => {
+        state.projects = state.projects.filter(p => p.id !== id);
+        saveState();
+        renderProjects();
+        showToast("Project deleted.");
+      });
+    }
+    function confirmDeleteComment(projId, commId) {
+      openConfirm("Delete Comment", "Are you sure you want to delete this comment?", () => {
+        const p = state.projects.find(x => x.id === projId);
+        if (p) p.comments = (p.comments || []).filter(c => c.id !== commId);
+        saveState();
+        renderProjects();
+      });
+    }
+    function addProjectComment(e, projId) {
+      e.preventDefault();
+      const input = e.target.querySelector("input");
+      const text = input.value.trim();
+      if (!text) return;
+      const p = state.projects.find(x => x.id === projId);
+      if (!p) return;
+      p.comments = p.comments || [];
+      p.comments.push({
+        id: "c_" + Date.now(),
+        author: state.isAdmin ? "Admin (Razin)" : (state.userName || state.userEmail.split("@")[0] || "Guest"),
+        text
+      });
+      input.value = "";
+      saveState();
+      renderProjects();
+    }
+    function confirmDeleteReview(id) {
+      openConfirm("Delete Post", "Are you sure you want to delete this community post?", () => {
+        state.reviews = state.reviews.filter(r => r.id !== id);
+        saveState();
+        renderCommunity();
+      });
+    }
+
+    // GitHub Editor
+    document.getElementById("btn-save-github").addEventListener("click", () => {
+      const val = document.getElementById("admin-github-input").value.trim();
+      if (!val) return;
+      state.githubUrl = val;
+      saveState();
+      renderProjects();
+      showToast("GitHub link updated!");
+    });
+
+    // Settings Themes & Backgrounds
+    document.querySelectorAll(".theme-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.theme = btn.dataset.theme;
+        saveState();
+        applyThemeAndBg();
+        showToast("Color theme updated!");
+      });
+    });
+    document.querySelectorAll(".bg-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.bgClass = btn.dataset.bg;
+        saveState();
+        applyThemeAndBg();
+        showToast("Background style updated!");
+      });
+    });
+
+    // Freezing Tabs
+    ["projects", "community", "notifications"].forEach(tab => {
+      document.getElementById(`freeze-${tab}`).addEventListener("change", (e) => {
+        state.frozenTabs[tab] = e.target.checked;
+        saveState();
+        renderRoleUI();
+        showToast(`${tab} tab ${e.target.checked ? "frozen" : "unfrozen"}`);
+      });
+    });
+
+    // Clear Data
+    document.getElementById("btn-clear-data").addEventListener("click", () => {
+      openConfirm("Clear All Data", "This will remove all published projects, comments, reviews, alerts, and notifications.", () => {
+        state.projects = [];
+        state.reviews = [];
+        state.alerts = [];
+        state.notifications = [];
+        saveState();
+        renderAll();
+        showToast("All site data cleared.");
+      });
+    });
+
+    // Init
+    window.addEventListener("DOMContentLoaded", () => {
+      buildOnboardingGrids();
+      applyTranslations();
+      applyThemeAndBg();
+      renderFestivalEffect();
+      if (localStorage.getItem(AUTH_FLAG_KEY) === "true") {
+        showPage(6);
+      } else {
+        showPage(1);
+      }
+      if (window.lucide) lucide.createIcons();
+    });
+  </script>
+
+  <!-- Firebase Real Authentication Module (Google Sign-In & Email/Password) -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import {
+      getAuth,
+      GoogleAuthProvider,
+      signInWithPopup,
+      signInWithEmailAndPassword,
+      createUserWithEmailAndPassword,
+      onAuthStateChanged,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+
+    let auth = null;
+    let googleProvider = null;
+
+    try {
+      const firebaseConfig = typeof __firebase_config !== "undefined"
+        ? JSON.parse(__firebase_config)
+        : null;
+
+      if (firebaseConfig && firebaseConfig.apiKey) {
+        const app = initializeApp(firebaseConfig);
+        auth = getAuth(app);
+        googleProvider = new GoogleAuthProvider();
+        googleProvider.setCustomParameters({ prompt: "select_account" });
+
+        window.__firebaseSignOut = () => signOut(auth);
+
+        onAuthStateChanged(auth, (user) => {
+          const ctx = window.__razinApp;
+          if (!ctx) return;
+          const st = ctx.state();
+          if (user) {
+            st.userEmail = user.email || st.userEmail;
+            st.userName = user.displayName || st.userName;
+            st.userPhoto = user.photoURL || st.userPhoto;
+            ctx.saveState();
+          }
+        });
+      }
+    } catch (err) {
+      console.warn("Firebase Auth initialization notice:", err);
+    }
+
+    // Real Google Sign-In Popup Handler
+    const googleBtn = document.getElementById("btn-google-signin");
+    if (googleBtn) {
+      googleBtn.addEventListener("click", async (e) => {
+        if (!auth || !googleProvider) {
+          // Graceful fallback modal already wired in main script
+          return;
+        }
+        e.stopImmediatePropagation();
+        const ctx = window.__razinApp;
+        const st = ctx.state();
+        const errBox = document.getElementById("signin-error");
+        errBox.classList.add("hidden");
+
+        try {
+          const result = await signInWithPopup(auth, googleProvider);
+          const user = result.user;
+          st.userEmail = user.email || "";
+          st.userName = user.displayName || "";
+          st.userPhoto = user.photoURL || "";
+          document.getElementById("signin-email").value = st.userEmail;
+          document.getElementById("signin-password").value = "google-auth-verified";
+          ctx.saveState();
+          ctx.showToast(`Signed in as ${st.userName || st.userEmail}`);
+          ctx.showPage(3);
+        } catch (error) {
+          if (error.code === "auth/popup-blocked") {
+            errBox.textContent = "Popup was blocked by your browser. Please allow popups and try again.";
+          } else if (error.code === "auth/popup-closed-by-user") {
+            errBox.textContent = "Google sign-in popup was closed before completing.";
+          } else {
+            errBox.textContent = error.message || "Google sign-in failed. Please try again.";
+          }
+          errBox.classList.remove("hidden");
+        }
+      }, true);
+    }
+
+    // Real Email/Password Sign-In / Auto-Register Handler
+    const signinForm = document.getElementById("signin-form");
+    if (signinForm) {
+      signinForm.addEventListener("submit", async (e) => {
+        if (!auth) return; // Fallback to existing handler
+        e.preventDefault();
+        e.stopImmediatePropagation();
+
+        const email = document.getElementById("signin-email").value.trim();
+        const pw = document.getElementById("signin-password").value.trim();
+        const errBox = document.getElementById("signin-error");
+        const ctx = window.__razinApp;
+        const st = ctx.state();
+
+        if (!email || !pw) {
+          errBox.textContent = "Please enter both email address and password (or Continue with Google).";
+          errBox.classList.remove("hidden");
+          return;
+        }
+        errBox.classList.add("hidden");
+
+        try {
+          let userCred;
+          try {
+            userCred = await signInWithEmailAndPassword(auth, email, pw);
+          } catch (signInErr) {
+            if (signInErr.code === "auth/user-not-found" || signInErr.code === "auth/invalid-credential") {
+              userCred = await createUserWithEmailAndPassword(auth, email, pw);
+            } else {
+              throw signInErr;
+            }
+          }
+          const user = userCred.user;
+          st.userEmail = user.email || email;
+          st.userName = user.displayName || email.split("@")[0];
+          st.userPhoto = user.photoURL || "";
+          ctx.saveState();
+          ctx.showToast(`Authenticated as ${st.userEmail}`);
+          ctx.showPage(3);
+        } catch (error) {
+          errBox.textContent = error.message || "Authentication failed. Please check your credentials.";
+          errBox.classList.remove("hidden");
+        }
+      }, true);
+    }
+  </script>
+</body>
+</html>
